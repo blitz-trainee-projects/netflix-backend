@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editor en systeem
+.idea/
+.DS_Store
+
+# Lokale Claude Code-instellingen
+.claude/

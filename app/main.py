@@ -1,0 +1,38 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from app.controllers.plan_controller import PlanController
+from app.database import db
+from app.exceptions import NotFoundError
+from app.models.subscription_plan import SubscriptionPlan
+from app.repositories.plan_repository import PlanRepository
+from app.services.plan_service import PlanService
+
+# Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
+TABLES = [SubscriptionPlan]
+
+# Hier worden alle objecten gemaakt en aan elkaar gekoppeld (dependency injection).
+plan_repository = PlanRepository()
+plan_service = PlanService(plan_repository)
+plan_controller = PlanController(plan_service)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Draait één keer bij het starten van de app."""
+    with db:
+        db.create_tables(TABLES)
+    plan_service.seed_default_plans()
+    yield
+
+
+app = FastAPI(title="Netflix API", lifespan=lifespan)
+app.include_router(plan_controller.router)
+
+
+# Hier worden eigen fouten vertaald naar HTTP, zodat de service daar niets van hoeft te weten.
+@app.exception_handler(NotFoundError)
+def handle_not_found(request: Request, error: NotFoundError) -> JSONResponse:
+    return JSONResponse(status_code=404, content={"detail": str(error)})
