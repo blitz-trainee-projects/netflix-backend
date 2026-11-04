@@ -18,7 +18,7 @@
 
 ### Opdracht
 
-Maak het Peewee-model `Movie` volgens [§3.2 van het MVP](../netflix-mvp.md#32-films-laag-2). Laat het erven van `DatabaseModel`, net als `SubscriptionPlan`. Voeg het toe aan de lijst `TABLES` in `main.py`, zodat de tabel bij het starten wordt aangemaakt.
+Maak het Peewee-model `Movie` volgens [§3.2 van het MVP](../netflix-mvp.md). Laat het erven van `DatabaseModel`, net als `SubscriptionPlan`. Voeg het toe aan de lijst `TABLES` in `main.py`, zodat de tabel bij het starten wordt aangemaakt.
 
 > **Let op.** `create_tables` maakt alleen tabellen aan die nog niet bestaan. Wijzig je later een veld van een bestaande tabel, dan gebeurt er niets. Verwijder de tabel in dat geval in DBeaver, dan maakt de app hem opnieuw aan. Je testgegevens zijn dan wel weg.
 
@@ -56,7 +56,7 @@ Maak in `app/schemas/` drie schema's:
 | `MovieUpdate` | De body van `PUT /movies/{id}` |
 | `MovieResponse` | Wat de API teruggeeft |
 
-Leg de regels uit [§3.2](../netflix-mvp.md#32-films-laag-2) vast in `MovieCreate` en `MovieUpdate`, met `Field` en een validator. Kijk goed of je de velden van `MovieCreate` en `MovieUpdate` dubbel moet schrijven, of dat overerving hier helpt.
+Leg de regels uit [§3.2](../netflix-mvp.md) vast in `MovieCreate` en `MovieUpdate`, met `Field` en een validator. Kijk goed of je de velden van `MovieCreate` en `MovieUpdate` dubbel moet schrijven, of dat overerving hier helpt.
 
 ### Klaar als
 
@@ -85,7 +85,7 @@ Bestaat een film niet bij ophalen, wijzigen of verwijderen? Gooi dan een `NotFou
 
 ### Opdracht
 
-Maak `MovieController` met de vijf endpoints uit [§4.2 van het MVP](../netflix-mvp.md#42-films-laag-2), met de juiste statuscodes. Maak in `main.py` de objecten aan en koppel de router.
+Maak `MovieController` met de vijf endpoints uit [§4.2 van het MVP](../netflix-mvp.md), met de juiste statuscodes. Maak in `main.py` de objecten aan en koppel de router.
 
 ### Klaar als
 
@@ -99,7 +99,7 @@ Maak `MovieController` met de vijf endpoints uit [§4.2 van het MVP](../netflix-
 
 ### Opdracht
 
-Werk [stap 6 tot en met 8 van de Postman-handleiding](../postman/00-postman-uitleg.md#stap-6--een-post-request-naar-je-eigen-api) af. Maak een map `Movies` in je collectie, met voor elk endpoint een request. Voeg ook requests toe die **expres fout** gaan:
+Werk [stap 6 tot en met 8 van de Postman-handleiding](../postman/00-postman-uitleg.md) af. Maak een map `Movies` in je collectie, met voor elk endpoint een request. Voeg ook requests toe die **expres fout** gaan:
 
 | Test | Verwachte status |
 |---|---|
@@ -125,7 +125,7 @@ Werk [stap 6 tot en met 8 van de Postman-handleiding](../postman/00-postman-uitl
 
 Doe dit één voor één en herstel het daarna.
 
-1. Haal `with db:` weg uit één methode van de service. Werkt het nog? Lees wat er volgens [de regels](../csr-en-oop.md#regels-voor-peewee-met-fastapi) nu misgaat.
+1. Haal `with db:` weg uit één methode van de service. Werkt het nog? Lees wat er volgens de [regels voor Peewee met FastAPI](../csr-en-oop.md) nu misgaat.
 2. Verander één controllermethode in `async def`. Waarom merk je dit nu nog niet, en waarom is het toch fout?
 3. Geef vanuit de service een model terug in plaats van een schema. Wat zou er misgaan zodra het model relaties heeft?
 

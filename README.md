@@ -62,11 +62,11 @@ Je hebt hiervoor geen terminal nodig. Alles gaat via PyCharm.
 
 **De eerste keer**
 
-1. Clone je repository in PyCharm, met [stap 1 van de handleiding](docs/git/00-git-in-pycharm.md#stap-1--repository-clonen).
+1. Clone je repository in PyCharm, met [stap 1 van de handleiding](docs/git/00-git-in-pycharm.md).
 2. Maak een virtual environment. Biedt PyCharm dat zelf aan, kies dan **Create a virtual environment using requirements.txt**. Anders: druk op `Ctrl+Alt+S`, ga naar **Python** → **Interpreter** en kies **Add Interpreter** → **Add Local Interpreter** → **Virtualenv**. Kies Python 3.13 als basis, zet de map op `.venv` in je project en klik op **OK**.
 3. Open `requirements.txt`. Klik in de balk bovenin op **Install requirements** en wacht tot dat klaar is.
 4. Klik met rechts op de hoofdmap van je project en kies **New** → **File**. Noem het bestand `.env` en kopieer de inhoud van `env.example` erin.
-5. Vul je gegevens in. De [handleiding](docs/azure/02-postgresql.md#stap-4--verbinding-in-env) laat zien hoe.
+5. Vul je gegevens in. Stap 4 van de [Azure-handleiding](docs/azure/02-postgresql.md) laat zien hoe.
 
 **Elke keer**
 

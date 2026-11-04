@@ -34,7 +34,7 @@ Je hebt geen terminal nodig. **Git en PyCharm staan al op je laptop.** Download 
 
 - [ ] PyCharm, Postman en DBeaver starten.
 - [ ] Je hebt een GitHub-account.
-- [ ] AI-suggesties staan uit, zie [Werken met AI](00-introductie.md#werken-met-ai).
+- [ ] AI-suggesties staan uit, zie [Werken met AI](00-introductie.md).
 
 ---
 
@@ -61,10 +61,10 @@ Je database draait vanaf het begin in de cloud. Zo leer je meteen hoe een echte 
 
 ### Opdracht
 
-1. Clone in PyCharm de repository die je trainer heeft klaargezet, met [stap 1 van de handleiding](../git/00-git-in-pycharm.md#stap-1--repository-clonen).
-2. Maak de branch `laag-0-werkplek`, met [stap 2](../git/00-git-in-pycharm.md#stap-2--een-branch-maken).
-3. Volg [Lokaal starten](../../README.md#lokaal-starten).
-4. Vul je `.env` in met [deze stap](../azure/02-postgresql.md#stap-4--verbinding-in-env).
+1. Clone in PyCharm de repository die je trainer heeft klaargezet, met [stap 1 van de handleiding](../git/00-git-in-pycharm.md).
+2. Maak de branch `laag-0-werkplek`, met [stap 2 van de handleiding](../git/00-git-in-pycharm.md).
+3. Volg het kopje **Lokaal starten** in de [README](../../README.md).
+4. Vul je `.env` in met [stap 4 van de Azure-handleiding](../azure/02-postgresql.md).
 5. Open `http://127.0.0.1:8000/plans` in je browser. Je ziet drie abonnementen.
 6. Open `http://127.0.0.1:8000/docs`. Deze pagina maakt FastAPI automatisch. Handig als overzicht, maar in dit traject test je met Postman.
 7. Zoek in DBeaver de tabel `subscriptionplan` en bekijk de drie rijen.
@@ -104,8 +104,8 @@ Stop de app steeds met `Ctrl+F2` en start die met `Shift+F10`. De fout staat in 
 Je eerste pull request is klein, zodat je het proces leert zonder dat de code in de weg zit.
 
 1. Zet in de `README.md` onder **Lokaal starten** een kopje **Mijn fouten en oplossingen** met wat je bij 0.4 hebt genoteerd.
-2. [Commit en push](../git/00-git-in-pycharm.md#stap-3--committen-en-pushen) je branch in PyCharm.
-3. [Open een pull request](../git/00-git-in-pycharm.md#stap-4--pull-request-openen) naar `main` en vraag je trainer als reviewer.
+2. Commit en push je branch in PyCharm, met [stap 3 van de handleiding](../git/00-git-in-pycharm.md).
+3. Open een pull request naar `main` en vraag je trainer als reviewer, met [stap 4 van de handleiding](../git/00-git-in-pycharm.md).
 
 ### Klaar als
 

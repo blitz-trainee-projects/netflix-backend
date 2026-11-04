@@ -124,7 +124,7 @@ Precies één van `movie` en `episode` is gevuld.
 |---|---|---|---|
 | GET | `/plans` | Alle abonnementen | 200 |
 | GET | `/plans/{id}` | Eén abonnement | 200 |
-| GET | `/plans/cheapest` | Het goedkoopste abonnement. Dit bouw je zelf in [laag 1](opdrachten/laag-1-postman-en-skelet.md#14-je-eerste-endpoint). | 200 |
+| GET | `/plans/cheapest` | Het goedkoopste abonnement. Dit bouw je zelf in opdracht 1.4 van [laag 1](opdrachten/laag-1-postman-en-skelet.md). | 200 |
 
 ### 4.2 Films (laag 2)
 

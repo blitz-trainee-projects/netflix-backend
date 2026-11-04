@@ -2,7 +2,7 @@
 
 # Azure – account aanmaken
 
-*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md#02-azure-account-en-database) · ± 20 minuten*
+*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md) · ± 20 minuten*
 
 Je maakt zelf een **gratis Azure-account** aan. Daarmee krijg je:
 

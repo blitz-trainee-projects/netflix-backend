@@ -2,7 +2,7 @@
 
 # Git in PyCharm
 
-*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md#03-skelet-starten) en alle lagen daarna*
+*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md) en alle lagen daarna*
 
 > **Gecontroleerd op 4 november 2026** aan de hand van de documentatie van [PyCharm](https://www.jetbrains.com/help/pycharm/commit-and-push-changes.html) en [GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). Ziet een scherm er anders uit, volg dan de officiële documentatie en meld het aan je trainer.
 
@@ -63,7 +63,7 @@ Krijg je feedback? Pas de code aan, commit en push opnieuw. De pull request werk
 
 1. Is je pull request gemerged, klik dan bovenin op de naam van je branch.
 2. Kies onder **Local Branches** `main` en daarna **Checkout and Update**. Nu heb je de nieuwste code.
-3. Begin de volgende laag met [stap 2](#stap-2--een-branch-maken).
+3. Begin de volgende laag weer bij **Stap 2 – Een branch maken**.
 
 ---
 

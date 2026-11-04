@@ -2,7 +2,7 @@
 
 # Azure – PostgreSQL-database
 
-*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md#02-azure-account-en-database) · ± 45 minuten, plus 5–10 minuten wachten*
+*Hoort bij [laag 0](../opdrachten/laag-0-werkplek.md) · ± 45 minuten, plus 5–10 minuten wachten*
 
 Je maakt een **Azure Database for PostgreSQL – Flexible Server** aan. Dat is een PostgreSQL-server die Microsoft voor je beheert: updates, backups en beschikbaarheid regelt Azure. Jij maakt er alleen databases en tabellen in.
 

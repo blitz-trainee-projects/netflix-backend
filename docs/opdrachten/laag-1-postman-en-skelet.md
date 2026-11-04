@@ -73,7 +73,7 @@ Teken het pad op papier of in een tekenprogramma. Zet er ook bij wat er in elke 
 - [ ] Je tekening laat zien hoe `GET /plans/1` en `GET /plans/999` lopen.
 - [ ] Je kunt uitleggen waarom de service geen statuscode kent.
 - [ ] Je kunt het verschil tussen een model en een schema uitleggen.
-- [ ] Je kunt de vier [regels voor Peewee met FastAPI](../csr-en-oop.md#regels-voor-peewee-met-fastapi) in je eigen woorden uitleggen.
+- [ ] Je kunt de vier [regels voor Peewee met FastAPI](../csr-en-oop.md) in je eigen woorden uitleggen.
 
 ---
 

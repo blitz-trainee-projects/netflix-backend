@@ -20,7 +20,7 @@
 
 ### Opdracht
 
-Maak `Account` en `Profile` volgens [§3.5 van het MVP](../netflix-mvp.md#35-gebruikers-en-profielen-laag-5). Dit is het moment waarop het abonnement uit het skelet echt iets gaat doen.
+Maak `Account` en `Profile` volgens [§3.5 van het MVP](../netflix-mvp.md). Dit is het moment waarop het abonnement uit het skelet echt iets gaat doen.
 
 Gebruik in je schema `EmailStr` voor het e-mailadres. Die komt mee met FastAPI.
 
@@ -37,7 +37,7 @@ Gebruik in je schema `EmailStr` voor het e-mailadres. Die komt mee met FastAPI.
 
 Bouw `POST /accounts`. De body bevat het e-mailadres, het abonnement en de naam van het eerste profiel.
 
-Regel [R7](../netflix-mvp.md#5-regels) zegt: account en profiel worden samen aangemaakt, of allebei niet. Dat is een **transactie**. Omdat je `with db:` gebruikt, heb je die al.
+Regel [R7](../netflix-mvp.md) zegt: account en profiel worden samen aangemaakt, of allebei niet. Dat is een **transactie**. Omdat je `with db:` gebruikt, heb je die al.
 
 Bewijs dat het werkt:
 
@@ -46,7 +46,7 @@ Bewijs dat het werkt:
 3. Controleer in DBeaver dat er geen account is opgeslagen.
 4. Haal de `raise` weg.
 
-Controleer ook regel [R6](../netflix-mvp.md#5-regels): een e-mailadres is uniek.
+Controleer ook regel [R6](../netflix-mvp.md): een e-mailadres is uniek.
 
 ### Klaar als
 
@@ -61,11 +61,11 @@ Controleer ook regel [R6](../netflix-mvp.md#5-regels): een e-mailadres is uniek.
 
 ### Opdracht
 
-Bouw de endpoints voor profielen uit [§4.5](../netflix-mvp.md#45-gebruikers-en-profielen-laag-5), met deze regels:
+Bouw de endpoints voor profielen uit [§4.5](../netflix-mvp.md), met deze regels:
 
-- [R8](../netflix-mvp.md#5-regels): niet meer profielen dan het abonnement toestaat.
-- [R10](../netflix-mvp.md#5-regels): een profielnaam is uniek binnen het account.
-- [R11](../netflix-mvp.md#5-regels): het laatste profiel kun je niet verwijderen.
+- [R8](../netflix-mvp.md): niet meer profielen dan het abonnement toestaat.
+- [R10](../netflix-mvp.md): een profielnaam is uniek binnen het account.
+- [R11](../netflix-mvp.md): het laatste profiel kun je niet verwijderen.
 
 Schrijf de regels als aparte, duidelijk benoemde methodes in de service, bijvoorbeeld `_ensure_profile_limit_not_reached`. Zo lees je de hoofdmethode als een verhaal.
 
@@ -81,7 +81,7 @@ Schrijf de regels als aparte, duidelijk benoemde methodes in de service, bijvoor
 
 ### Opdracht
 
-Bouw `PUT /accounts/{id}/plan`, met regel [R9](../netflix-mvp.md#5-regels): een account met vier profielen kan niet naar een abonnement met maximaal twee.
+Bouw `PUT /accounts/{id}/plan`, met regel [R9](../netflix-mvp.md): een account met vier profielen kan niet naar een abonnement met maximaal twee.
 
 Bouw daarna `GET /accounts/{id}` en `DELETE /accounts/{id}`.
 

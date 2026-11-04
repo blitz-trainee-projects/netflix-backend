@@ -20,9 +20,9 @@
 
 Een film heeft meerdere genres en een genre hoort bij meerdere films. Zo'n relatie past niet in één foreign key. Daarom gebruik je een **koppeltabel**.
 
-1. Maak `Genre`, `MovieGenre` en `SeriesGenre` volgens [§3.4 van het MVP](../netflix-mvp.md#34-genres-laag-4).
-2. Bouw de CRUD voor genres, met de endpoints uit [§4.4](../netflix-mvp.md#44-genres-filteren-en-pagineren-laag-4). Hergebruik `BaseRepository`.
-3. Regel [R3](../netflix-mvp.md#5-regels): een genrenaam is uniek.
+1. Maak `Genre`, `MovieGenre` en `SeriesGenre` volgens [§3.4 van het MVP](../netflix-mvp.md).
+2. Bouw de CRUD voor genres, met de endpoints uit [§4.4](../netflix-mvp.md). Hergebruik `BaseRepository`.
+3. Regel [R3](../netflix-mvp.md): een genrenaam is uniek.
 
 ### Klaar als
 
@@ -36,11 +36,11 @@ Een film heeft meerdere genres en een genre hoort bij meerdere films. Zo'n relat
 
 ### Opdracht
 
-Bouw de vier koppel-endpoints uit [§4.4](../netflix-mvp.md#44-genres-filteren-en-pagineren-laag-4). Denk na over de gevallen:
+Bouw de vier koppel-endpoints uit [§4.4](../netflix-mvp.md). Denk na over de gevallen:
 
 - De film of het genre bestaat niet: 404.
-- Het genre is al gekoppeld: dat is geen fout (regel [R5](../netflix-mvp.md#5-regels)).
-- Een genre dat nog in gebruik is, kun je niet verwijderen (regel [R4](../netflix-mvp.md#5-regels)).
+- Het genre is al gekoppeld: dat is geen fout (regel [R5](../netflix-mvp.md)).
+- Een genre dat nog in gebruik is, kun je niet verwijderen (regel [R4](../netflix-mvp.md)).
 
 Voeg de genres toe aan `MovieResponse`, zodat je ze ziet bij een film. Doe hetzelfde voor series.
 
@@ -59,7 +59,7 @@ Voeg de genres toe aan `MovieResponse`, zodat je ze ziet bij een film. Doe hetze
 
 ### Opdracht
 
-Voeg `search`, `genre` en `year` toe aan `GET /movies` en `GET /series`, zoals beschreven in [§4.4](../netflix-mvp.md#44-genres-filteren-en-pagineren-laag-4).
+Voeg `search`, `genre` en `year` toe aan `GET /movies` en `GET /series`, zoals beschreven in [§4.4](../netflix-mvp.md).
 
 De parameters zijn optioneel. Bouw je query daarom stap voor stap op in de repository: begin met een `select()` en voeg alleen een `where` toe voor wat is meegegeven.
 
@@ -78,7 +78,7 @@ Voeg voor deze laag eerst minstens tien films met verschillende genres en jaren 
 
 ### Opdracht
 
-Voeg `sort`, `page` en `page_size` toe en geef het antwoord terug in de vorm uit [§4.4](../netflix-mvp.md#44-genres-filteren-en-pagineren-laag-4).
+Voeg `sort`, `page` en `page_size` toe en geef het antwoord terug in de vorm uit [§4.4](../netflix-mvp.md).
 
 - Maak één generiek schema voor een pagina, dat werkt voor zowel films als series.
 - Gebruik `paginate()` van Peewee. `total` is het aantal resultaten **met** de filters, maar **zonder** de paginering.

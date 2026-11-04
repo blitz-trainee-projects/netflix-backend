@@ -16,9 +16,9 @@
 
 ### Opdracht
 
-Maak `WatchlistItem` volgens [§3.6 van het MVP](../netflix-mvp.md#36-watchlist-en-kijkgeschiedenis-laag-6) en bouw de watchlist-endpoints uit [§4.6](../netflix-mvp.md#46-watchlist-en-kijkgeschiedenis-laag-6).
+Maak `WatchlistItem` volgens [§3.6 van het MVP](../netflix-mvp.md) en bouw de watchlist-endpoints uit [§4.6](../netflix-mvp.md).
 
-De body van `POST /profiles/{id}/watchlist` bevat `movie_id` of `series_id`. Hierbij horen deze regels uit [§5](../netflix-mvp.md#5-regels):
+De body van `POST /profiles/{id}/watchlist` bevat `movie_id` of `series_id`. Hierbij horen deze regels uit [§5](../netflix-mvp.md):
 
 - **R12:** precies één van de twee is meegegeven.
 - **R13:** niet twee keer hetzelfde op de watchlist.
@@ -68,7 +68,7 @@ Dit wordt een lange methode als je niet oplet. Splits de regels op in kleine, du
 
 Bouw `GET /profiles/{id}/history` en `GET /profiles/{id}/continue-watching`.
 
-Zet in de response de titel van de film of aflevering, niet alleen het id. Let op: bij een aflevering heb je ook de serie nodig. Kijk in je SQL-log naar het aantal queries en voorkom het [N+1-probleem](laag-3-series.md#35-het-n1-probleem).
+Zet in de response de titel van de film of aflevering, niet alleen het id. Let op: bij een aflevering heb je ook de serie nodig. Kijk in je SQL-log naar het aantal queries en voorkom het N+1-probleem uit [opdracht 3.5](laag-3-series.md).
 
 ### Klaar als
 
@@ -85,7 +85,7 @@ Zet in de response de titel van de film of aflevering, niet alleen het id. Let o
 Je hebt nu een complete backend. Kijk terug op je eigen code, zoals een reviewer dat zou doen:
 
 1. Open je oudste code uit laag 2. Wat zou je nu anders doen? Pas dat aan.
-2. Loop de [afspraken uit CSR en OOP](../csr-en-oop.md#oop-afspraken) na. Waar wijk je af?
+2. Loop de [afspraken uit CSR en OOP](../csr-en-oop.md) na. Waar wijk je af?
 3. Zoek de grootste methode in je project. Kan die kleiner?
 4. Werk de `README.md` bij: wat doet de applicatie, en hoe start iemand anders die?
 5. Draai je hele Postman-collectie en controleer of alles groen is.

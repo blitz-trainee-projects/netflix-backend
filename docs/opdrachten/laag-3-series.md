@@ -38,7 +38,7 @@ Dit is een **refactor**: de code verandert, het gedrag niet. Je Postman-tests ui
 
 ### Opdracht
 
-Maak de modellen `Series`, `Season` en `Episode` volgens [§3.3 van het MVP](../netflix-mvp.md#33-series-laag-3). Gebruik `ForeignKeyField` met `backref` en `on_delete`. Leg de unieke combinaties vast in de `Meta` van je model.
+Maak de modellen `Series`, `Season` en `Episode` volgens [§3.3 van het MVP](../netflix-mvp.md). Gebruik `ForeignKeyField` met `backref` en `on_delete`. Leg de unieke combinaties vast in de `Meta` van je model.
 
 Teken de drie tabellen en hun relaties voordat je begint.
 
@@ -55,7 +55,7 @@ Teken de drie tabellen en hun relaties voordat je begint.
 
 ### Opdracht
 
-Bouw de endpoints uit [§4.3 van het MVP](../netflix-mvp.md#43-series-laag-3). Gebruik dezelfde opbouw als bij films, en denk zelf na over deze punten:
+Bouw de endpoints uit [§4.3 van het MVP](../netflix-mvp.md). Gebruik dezelfde opbouw als bij films, en denk zelf na over deze punten:
 
 - Hoeveel controllers, services en repositories maak je? Past dit in één class, of zijn het er meer?
 - `POST /series/{id}/seasons` moet eerst controleren of de serie bestaat.
@@ -73,7 +73,7 @@ Bouw de endpoints uit [§4.3 van het MVP](../netflix-mvp.md#43-series-laag-3). G
 
 ### Opdracht
 
-Regel [R1 en R2](../netflix-mvp.md#5-regels) zeggen dat nummers uniek zijn. Maak een `ConflictError`, koppel die in `main.py` aan status 409 en gooi die vanuit de service.
+Regel [R1 en R2](../netflix-mvp.md) zeggen dat nummers uniek zijn. Maak een `ConflictError`, koppel die in `main.py` aan status 409 en gooi die vanuit de service.
 
 Er zijn twee manieren om dit te doen:
 

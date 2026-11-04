@@ -2,7 +2,7 @@
 
 # Postman – uitleg
 
-*Hoort bij [laag 1](../opdrachten/laag-1-postman-en-skelet.md#12-postman-leren) en [laag 2](../opdrachten/laag-2-films.md#26-testen-in-postman)*
+*Hoort bij [laag 1](../opdrachten/laag-1-postman-en-skelet.md) en [laag 2](../opdrachten/laag-2-films.md)*
 
 > **Gecontroleerd op 4 november 2026** aan de hand van de [documentatie van Postman](https://learning.postman.com/docs/getting-started/first-steps/sending-the-first-request/). Postman verandert regelmatig. Ziet een scherm er anders uit, volg dan de officiële documentatie en meld het aan je trainer.
 
@@ -61,7 +61,7 @@ Je API heeft geen frontend. Er is dus geen knop om op te klikken. **Postman** is
 
 ## Stap 1 – Installeren en inloggen
 
-1. Installeer de **desktop-app** zoals beschreven in [laag 0](../opdrachten/laag-0-werkplek.md#01-tools-installeren). Gebruik niet de webversie: de desktop-app kan bij de API op je eigen laptop.
+1. Installeer de **desktop-app** zoals beschreven in [laag 0](../opdrachten/laag-0-werkplek.md). Gebruik niet de webversie: de desktop-app kan bij de API op je eigen laptop.
 2. Maak een eigen, gratis account op [postman.com](https://www.postman.com) en log in. Zonder account kun je wel requests versturen, maar geen collecties opslaan.
 
 ## Stap 2 – Je eerste request
