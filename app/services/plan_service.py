@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+from dns.name import empty
+
 from app.database import db
 from app.exceptions import NotFoundError
 from app.repositories.plan_repository import PlanRepository
@@ -30,6 +32,21 @@ class PlanService:
             if plan is None:
                 raise NotFoundError(f"Abonnement {plan_id} bestaat niet")
             return PlanResponse.model_validate(plan)
+
+    def get_cheapest_plan(self) -> PlanResponse:
+        with db:
+            plans = self._repository.list_all()
+
+            if not plans:   #checks if list is empty
+                raise NotFoundError(f"Er zijn geen abonnementen beschikbaar.")
+
+            cheapest_price = 10000             #arbitrarily high price
+            cheapest_plan = plans[0]           #just pick the first as arbitrary starting point
+            for plan in plans:
+                if plan.monthly_price < cheapest_price:
+                    cheapest_price = plan.monthly_price
+                    cheapest_plan = plan
+            return PlanResponse.model_validate(cheapest_plan)
 
     def seed_default_plans(self) -> None:
         """Vult de tabel bij de eerste start. Daarna doet deze methode niets meer."""
