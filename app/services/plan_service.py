@@ -40,8 +40,8 @@ class PlanService:
             if not plans:   #checks if list is empty
                 raise NotFoundError(f"Er zijn geen abonnementen beschikbaar.")
 
-            cheapest_price = 10000             #arbitrarily high price
-            cheapest_plan = plans[0]           #just pick the first as arbitrary starting point
+            cheapest_price = 10000        #arbitrarily high price
+            cheapest_plan = plans[0]      #just pick the first as arbitrary starting point
             for plan in plans:
                 if plan.monthly_price < cheapest_price:
                     cheapest_price = plan.monthly_price
