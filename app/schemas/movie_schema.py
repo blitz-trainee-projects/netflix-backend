@@ -9,7 +9,7 @@ class MovieResponse(BaseModel):
 
     id: int
     title: str
-    description = str|None
+    description: str|None
     release_year: int
     duration_minutes: int
     minimum_age: int
