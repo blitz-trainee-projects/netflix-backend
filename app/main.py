@@ -12,6 +12,9 @@ from app.services.plan_service import PlanService
 
 #nieuwe imports van laag 2 en hoger
 from app.models.movie import Movie
+from app.repositories.movie_repository import MovieRepository
+from app.services.movie_service import MovieService
+from app.controllers.movie_controller import MovieController
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
 TABLES = [SubscriptionPlan,Movie]
@@ -20,6 +23,10 @@ TABLES = [SubscriptionPlan,Movie]
 plan_repository = PlanRepository()
 plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
+
+movie_repository = MovieRepository()
+movie_service = MovieService(movie_repository)
+movie_controller = MovieController(movie_service)
 
 
 @asynccontextmanager
@@ -30,10 +37,9 @@ async def lifespan(app: FastAPI):
     plan_service.seed_default_plans()
     yield
 
-
 app = FastAPI(title="Netflix API", lifespan=lifespan)
 app.include_router(plan_controller.router)
-
+app.include_router(movie_controller.router)
 
 # Hier worden eigen fouten vertaald naar HTTP, zodat de service daar niets van hoeft te weten.
 @app.exception_handler(NotFoundError)

@@ -1,6 +1,8 @@
 from decimal import Decimal
 
 from app.models.movie import Movie
+from app.schemas.moviecreate import MovieCreate
+from app.schemas.movieupdate import MovieUpdate
 
 
 class MovieRepository:
@@ -12,18 +14,22 @@ class MovieRepository:
     def get_by_id(self, movie_id: int) -> Movie | None:
         return Movie.get_or_none(Movie.id == movie_id)
 
-    def create(self, title: str, description: str|None, release_year: int, duration_minutes: int, minimum_age: int) -> Movie:
+    def create(self, movie_details: MovieCreate) -> Movie:
         return Movie.create(
-            title=title,
-            description=description,
-            release_year=release_year,
-            duration_minutes=duration_minutes,
-            minimum_age =minimum_age,
+            title=movie_details.title,
+            description=movie_details.description,
+            release_year=movie_details.release_year,
+            duration_minutes=movie_details.duration_minutes,
+            minimum_age = movie_details.minimum_age,
         )
 
-    def update(self,movie_id: int, new_title: str, new_description: str|None, new_release_year: int, new_duration_minutes: int, new_minimum_age: int):
-        return Movie.update(title=new_title,description=new_description,release_year=new_release_year,duration_minutes=new_duration_minutes,minimum_age =new_minimum_age
-                            ).where(Movie.id == movie_id)
+    def update(self,movie_details: MovieUpdate):
+        return Movie.update(title=movie_details.title,
+                            description=movie_details.new_description,
+                            release_year=movie_details.new_release_year,
+                            duration_minutes=movie_details.new_duration_minutes,
+                            minimum_age =movie_details.new_minimum_age
+                            ).where(Movie.title == movie_details.title)
         #gebruik .where om juiste rij te vinden. pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
 
     def delete(self,movie_id: int):

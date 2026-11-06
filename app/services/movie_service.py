@@ -7,6 +7,10 @@ from app.exceptions import NotFoundError
 from app.repositories.movie_repository import MovieRepository
 from app.schemas.movie_schema import MovieResponse
 
+from app.schemas.moviecreate import MovieCreate
+from app.schemas.movieupdate import MovieUpdate
+
+
 #DEFAULT_MOVIES = [
 #    ("Life of Brian",None,1997,94,6),
 #    ("Holy Grail",None,1995,94,12)
@@ -30,16 +34,20 @@ class MovieService:
             movie = self._repository.get_by_id(movie_id)
             if movie is None:
                 raise NotFoundError(f"Film {movie_id} bestaat niet")
+            return MovieResponse.model_validate(movie) #zet model om in schema van type MovieResponse
+
+    def make_movie(self,movie_details: MovieCreate ) -> MovieResponse:
+        with db:
+            movie = self._repository.create(movie_details)
+            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is
+            # zou netter zijn om het om te zetten in iets anders.
             return MovieResponse.model_validate(movie)
 
-    def make_movie(self,title: str, description: str|None, release_year: int, duration_minutes: int, minimum_age: int) -> MovieResponse:
+    def update_movie(self,movie_details: MovieUpdate) -> MovieResponse:
         with db:
-            movie = self._repository.create(title,description,release_year,duration_minutes,minimum_age)
-            return MovieResponse.model_validate(movie)
-
-    def update_movie(self,title: str, description: str|None, release_year: int, duration_minutes: int, minimum_age: int) -> MovieResponse:
-        with db:
-            movie = self._repository.update(title,description,release_year,duration_minutes,minimum_age)
+            movie = self._repository.update(movie_details)
+            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is
+            # zou netter zijn om het om te zetten in iets anders.
             return MovieResponse.model_validate(movie)
 
     def delete_movie(self, movie_id: int) -> MovieResponse:
