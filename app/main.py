@@ -10,8 +10,11 @@ from app.models.subscription_plan import SubscriptionPlan
 from app.repositories.plan_repository import PlanRepository
 from app.services.plan_service import PlanService
 
+#nieuwe imports van laag 2 en hoger
+from app.models.movie import Movie
+
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
-TABLES = [SubscriptionPlan]
+TABLES = [SubscriptionPlan,Movie]
 
 # Hier worden alle objecten gemaakt en aan elkaar gekoppeld (dependency injection).
 plan_repository = PlanRepository()
