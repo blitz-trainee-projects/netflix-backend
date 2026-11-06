@@ -12,4 +12,4 @@ class MovieUpdate(BaseModel):
     description: str|None
     release_year: int = Field(gt=1887, lt=2027) #does not look at current year, only correct in 2026
     duration_minutes: int = Field(gt=0)
-    minimum_age: Literal[1, 2, 3, 4] = Field() #andere syntax, niet zeker of werkt
+    minimum_age: Literal[0, 6, 9, 12, 14, 16, 18] = Field() #andere syntax, niet zeker of werkt
