@@ -3,7 +3,7 @@ from decimal import Decimal
 from app.models.movie import Movie
 
 
-class PlanRepository:
+class MovieRepository:
     """Alle queries op abonnementen. Hier staan geen regels en geen HTTP."""
 
     def list_all(self) -> list[Movie]:
