@@ -25,7 +25,7 @@ class MovieRepository:
             minimum_age=movie_details.minimum_age
         )
 
-    def update(self,movie_details: MovieUpdate, movie_id: int) -> None:
+    #def update(self,movie_details: MovieUpdate, movie_id: int) -> None:
         Movie.update(
             title=movie_details.title,
             description=movie_details.description,
@@ -35,5 +35,5 @@ class MovieRepository:
         ).where(Movie.id == movie_id).execute()
         #Pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
 
-    def delete(self,movie_id: int) -> None:
-        Movie.delete_by_id(movie_id).execute()
+    #def delete(self,movie_id: int) -> None:
+    #   Movie.delete_by_id(movie_id)

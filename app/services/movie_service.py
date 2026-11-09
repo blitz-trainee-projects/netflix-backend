@@ -39,20 +39,32 @@ class MovieService:
     def make_movie(self,movie_details: MovieCreate ) -> MovieResponse:
         with db:
             movie = self._repository.create(movie_details)
-            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is
-            # zou netter zijn om het om te zetten in iets anders.
+            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is.
             return MovieResponse.model_validate(movie)
 
     def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
         with db:
-            self._repository.update(movie_details, movie_id)
-            #update.execute()
-            #return MovieResponse.model_validate(movie)
+            #self._repository.update(movie_details, movie_id)
+            movie = self._repository.get_by_id(movie_id)
+            movie.title = movie_details.title
+            movie.description = movie_details.description,
+            movie.release_year = movie_details.release_year,
+            movie.duration_minutes = movie_details.duration_minutes,
+            movie.minimum_age = movie_details.minimum_age
+            movie.save() #werkt niet als none -> bouw error handeling in
+
+            #movie.update(
+            #    title=movie_details.title,
+            #    description=movie_details.description,
+            #    release_year=movie_details.release_year,
+            #    duration_minutes=movie_details.duration_minutes,
+            #    minimum_age=movie_details.minimum_age)
 
     def delete_movie(self, movie_id: int) -> None:
         with db:
-            self._repository.delete(movie_id)
-            #return MovieResponse.model_validate(movie)
+            movie = self._repository.get_by_id(movie_id)
+            movie.delete_by_id(movie_id)
+            #do something to give useful HTTP if movie does not exist
 
 
     #def seed_default_plans(self) -> None:

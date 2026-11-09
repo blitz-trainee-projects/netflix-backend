@@ -33,9 +33,7 @@ class MovieController:
         return self._service.make_movie(movie_details)
 
     def update_movie(self, movie_details: MovieUpdate, movie_id: int) -> None:
-        pass
-        #return self._service.update_movie(movie_details, movie_id)
+        self._service.update_movie(movie_details, movie_id)
 
     def delete_movie(self,movie_id) -> None:
-        pass
-        #return self._service.delete_movie(movie_id)
+        self._service.delete_movie(movie_id)
