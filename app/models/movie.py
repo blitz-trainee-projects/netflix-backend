@@ -1,4 +1,4 @@
-from peewee import CharField, DecimalField, IntegerField
+from peewee import CharField, IntegerField
 
 from app.models.database_model import DatabaseModel
 

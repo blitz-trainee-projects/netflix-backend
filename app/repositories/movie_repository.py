@@ -1,8 +1,5 @@
-from decimal import Decimal
-
 from app.models.movie import Movie
 from app.schemas.moviecreate import MovieCreate
-from app.schemas.movieupdate import MovieUpdate
 
 class MovieRepository:
     """Alle queries op films. Hier staan geen regels en geen HTTP."""
