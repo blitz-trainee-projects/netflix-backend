@@ -19,8 +19,8 @@ class MovieController:
         self.router.add_api_route("/{movie_id}", self.get_movie, methods=["GET"], response_model=MovieResponse)
 
         self.router.add_api_route("", self.make_movie, methods=["POST"], response_model =MovieResponse, status_code=201)
-        self.router.add_api_route("/{movie_id}", self.update_movie, methods=["PUT"])                        #response_model=MovieResponse
-        self.router.add_api_route("/{movie_id}", self.delete_movie, methods=["DELETE"], status_code=204)    #response_model=MovieResponse
+        self.router.add_api_route("/{movie_id}", self.update_movie, methods=["PUT"])
+        self.router.add_api_route("/{movie_id}", self.delete_movie, methods=["DELETE"], status_code=204)
 
     # Gebruik `def` en geen `async def`. Zie docs/csr-en-oop.md.
     def list_movies(self) -> list[MovieResponse]:

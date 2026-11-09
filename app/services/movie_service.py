@@ -16,7 +16,6 @@ from app.schemas.movieupdate import MovieUpdate
 #    ("Holy Grail",None,1995,94,12)
 #]
 
-
 class MovieService:
     """De regels rond abonnementen. Hier staan geen queries en geen HTTP."""
 
@@ -52,13 +51,6 @@ class MovieService:
             movie.duration_minutes = movie_details.duration_minutes,
             movie.minimum_age = movie_details.minimum_age
             movie.save() #werkt niet als none -> bouw error handeling in
-
-            #movie.update(
-            #    title=movie_details.title,
-            #    description=movie_details.description,
-            #    release_year=movie_details.release_year,
-            #    duration_minutes=movie_details.duration_minutes,
-            #    minimum_age=movie_details.minimum_age)
 
     def delete_movie(self, movie_id: int) -> None:
         with db:
