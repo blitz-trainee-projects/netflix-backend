@@ -4,9 +4,6 @@ from typing import Literal
 class MovieCreate(BaseModel):
     """Wat de API binnenkrijgt bij aanmaken van een film."""
 
-    # Hiermee kan Pydantic de velden uit een Peewee-model lezen.
-    model_config = ConfigDict(from_attributes=True)
-
     #valideer de waardes van opgegeven informatie
     title: str = Field(min_length=1, max_length=200)
     description: str|None
