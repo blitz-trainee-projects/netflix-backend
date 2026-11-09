@@ -6,7 +6,7 @@ from app.schemas.movieupdate import MovieUpdate
 
 
 class MovieRepository:
-    """Alle queries op abonnementen. Hier staan geen regels en geen HTTP."""
+    """Alle queries op films. Hier staan geen regels en geen HTTP."""
 
     def list_all(self) -> list[Movie]:
         return list(Movie.select().order_by(Movie.id))
@@ -20,17 +20,18 @@ class MovieRepository:
             description=movie_details.description,
             release_year=movie_details.release_year,
             duration_minutes=movie_details.duration_minutes,
-            minimum_age = movie_details.minimum_age,
+            minimum_age=movie_details.minimum_age
         )
 
-    def update(self,movie_details: MovieUpdate):
-        return Movie.update(title=movie_details.title,
-                            description=movie_details.description,
-                            release_year=movie_details.release_year,
-                            duration_minutes=movie_details.duration_minutes,
-                            minimum_age =movie_details.minimum_age
-                            ).where(Movie.title == movie_details.title)
-        #gebruik .where om juiste rij te vinden. pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
+    def update(self,movie_details: MovieUpdate, movie_id: int) -> Movie:
+        return Movie.update(
+            title=movie_details.title,
+            description=movie_details.description,
+            release_year=movie_details.release_year,
+            duration_minutes=movie_details.duration_minutes,
+            minimum_age=movie_details.minimum_age
+        ).where(Movie.id == movie_id)
+        #Gebruik .where om juiste rij te vinden. Pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
 
-    def delete(self,movie_id: int):
+    def delete(self,movie_id: int) -> Movie:
         return Movie.delete_by_id(movie_id)
