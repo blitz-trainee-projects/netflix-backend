@@ -43,19 +43,17 @@ class MovieService:
             # zou netter zijn om het om te zetten in iets anders.
             return MovieResponse.model_validate(movie)
 
-    def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> MovieResponse:
+    def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
         with db:
-            movie = self._repository.update(movie_details, movie_id)
-            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is
-            # zou netter zijn om het om te zetten in iets anders.
-            return MovieResponse.model_validate(movie)
-            # voeg iets toe voor als film niet bestaat
+            self._repository.update(movie_details, movie_id)
+            #update.execute()
+            #return MovieResponse.model_validate(movie)
 
-    def delete_movie(self, movie_id: int) -> MovieResponse:
+    def delete_movie(self, movie_id: int) -> None:
         with db:
-            movie = self._repository.delete(movie_id)
-            return MovieResponse.model_validate(movie)
-            # voeg iets toe voor als film niet bestaat
+            self._repository.delete(movie_id)
+            #return MovieResponse.model_validate(movie)
+
 
     #def seed_default_plans(self) -> None:
     #    """Vult de tabel bij de eerste start. Daarna doet deze methode niets meer."""

@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+from peewee import ModelUpdate
+
 from app.models.movie import Movie
 from app.schemas.moviecreate import MovieCreate
 from app.schemas.movieupdate import MovieUpdate
@@ -23,15 +25,15 @@ class MovieRepository:
             minimum_age=movie_details.minimum_age
         )
 
-    def update(self,movie_details: MovieUpdate, movie_id: int) -> Movie:
-        return Movie.update(
+    def update(self,movie_details: MovieUpdate, movie_id: int) -> None:
+        Movie.update(
             title=movie_details.title,
             description=movie_details.description,
             release_year=movie_details.release_year,
             duration_minutes=movie_details.duration_minutes,
             minimum_age=movie_details.minimum_age
-        ).where(Movie.id == movie_id)
-        #Gebruik .where om juiste rij te vinden. Pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
+        ).where(Movie.id == movie_id).execute()
+        #Pas alles aan behalve ID #normaal zou je ook deel kunnen wijzigen, maar staat niet in opdracht
 
-    def delete(self,movie_id: int) -> Movie:
-        return Movie.delete_by_id(movie_id)
+    def delete(self,movie_id: int) -> None:
+        Movie.delete_by_id(movie_id).execute()
