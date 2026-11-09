@@ -14,7 +14,7 @@ class MovieController:
         self._service = service
         self.router = APIRouter(prefix="/movies", tags=["movies"])
 
-        #maaak 5 paden
+        #maak 5 paden
         self.router.add_api_route("", self.list_movies, methods=["GET"], response_model=list[MovieResponse])
         self.router.add_api_route("/{movie_id}", self.get_movie, methods=["GET"], response_model=MovieResponse)
 
