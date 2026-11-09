@@ -4,6 +4,7 @@ from dns.name import empty
 
 from app.database import db
 from app.exceptions import NotFoundError
+from app.models.movie import Movie
 from app.repositories.movie_repository import MovieRepository
 from app.schemas.movie_schema import MovieResponse
 
@@ -43,19 +44,13 @@ class MovieService:
 
     def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
         with db:
-            #self._repository.update(movie_details, movie_id)
-            movie = self._repository.get_by_id(movie_id)
-            movie.title = movie_details.title
-            movie.description = movie_details.description,
-            movie.release_year = movie_details.release_year,
-            movie.duration_minutes = movie_details.duration_minutes,
-            movie.minimum_age = movie_details.minimum_age
-            movie.save() #werkt niet als none -> bouw error handeling in
+            movie = Movie.get_or_none(Movie.id == movie_id)
+            self._repository.update(movie, movie_details)
 
     def delete_movie(self, movie_id: int) -> None:
         with db:
-            movie = self._repository.get_by_id(movie_id)
-            movie.delete_by_id(movie_id)
+            movie = Movie.get_or_none(Movie.id == movie_id)
+            self._repository.delete(movie)
             #do something to give useful HTTP if movie does not exist
 
 

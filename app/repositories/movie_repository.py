@@ -21,3 +21,14 @@ class MovieRepository:
             duration_minutes=movie_details.duration_minutes,
             minimum_age=movie_details.minimum_age
         )
+
+    def update(self,movie: Movie ,movie_details: MovieCreate):
+        movie.title = movie_details.title
+        movie.description = movie_details.description,
+        movie.release_year = movie_details.release_year,
+        movie.duration_minutes = movie_details.duration_minutes,
+        movie.minimum_age = movie_details.minimum_age
+        movie.save()  # werkt niet als none -> bouw error handeling in
+
+    def delete(self, movie: Movie):
+        movie.delete_by_id(movie.id)
