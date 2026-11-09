@@ -25,7 +25,7 @@ class MovieRepository:
         movie.release_year = movie_details.release_year,
         movie.duration_minutes = movie_details.duration_minutes,
         movie.minimum_age = movie_details.minimum_age
-        movie.save()  # werkt niet als none -> bouw error handeling in
+        movie.save()
 
     def delete(self, movie: Movie):
         movie.delete_by_id(movie.id)

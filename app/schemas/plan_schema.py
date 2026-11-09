@@ -2,7 +2,7 @@ from pydantic import BaseModel, ConfigDict
 
 
 class PlanResponse(BaseModel):
-    """Wat de API teruggeeft over een abonnement."""
+    """Wat de API teruggeeft over een film."""
 
     # Hiermee kan Pydantic de velden uit een Peewee-model lezen.
     model_config = ConfigDict(from_attributes=True)
