@@ -1,0 +1,11 @@
+from peewee import CharField, IntegerField
+
+from app.models.database_model import DatabaseModel
+
+
+class Movie(DatabaseModel):
+    title = CharField()
+    description = CharField(null=True)
+    release_year = IntegerField()
+    duration_minutes = IntegerField()
+    minimum_age = IntegerField()

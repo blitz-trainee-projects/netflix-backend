@@ -74,3 +74,12 @@ Je hebt hiervoor geen terminal nodig. Alles gaat via PyCharm.
 2. In het venster **Run** onderin zie je wat de app doet. Staat er `Application startup complete`, dan draait de API op `http://127.0.0.1:8000`.
 3. Sla je een Python-bestand op, dan herstart de app vanzelf. Na een wijziging in `.env` moet je zelf herstarten.
 4. Stoppen doe je met het rode vierkantje of `Ctrl+F2`.
+
+## Mijn fouten en oplossingen
+
+1. psycopg2.OperationalError: connection to server at "netflix-db-jeipe.postgres.database.azure.com" (20.234.11.220), port 5432 failed: FATAL:  password authentication failed for user "netflixadmin_jeipe"
+2. peewee.OperationalError: connection to server at "netflix-db-jeipe.postgres.database.azure.com" (20.234.11.220), port 5432 failed: timeout expired
+3. File "C:\Users\jeipe\PycharmProjects\netflix-backend\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__ validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Settings
+db_host
+Field required [type=missing]
