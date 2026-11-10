@@ -2,7 +2,7 @@
 
 # Welkom bij het Netflix-leertraject
 
-In dit traject bouw je de **backend van een videodienst zoals Netflix**. Je maakt een API waarmee je films, series, gebruikers en watchlists kunt aanmaken, opvragen, wijzigen en verwijderen. Er is geen frontend: je test alles met **Postman**.
+In dit traject bouw je de **backend van een videodienst zoals Netflix**. Je maakt een API waarmee je abonnementen kunt opvragen en films kunt aanmaken, opvragen, wijzigen en verwijderen. Er is geen frontend: je test alles met **Postman**.
 
 Het doel is niet om Netflix na te bouwen. Het doel is dat je leert hoe een echte backend in elkaar zit: hoe een request binnenkomt, door je code loopt en als rij in een database belandt.
 
@@ -11,11 +11,11 @@ Het doel is niet om Netflix na te bouwen. Het doel is dat je leert hoe een echte
 - Een **REST API** bouwen met FastAPI en aanroepen met Postman.
 - **CRUD**: Create, Read, Update en Delete.
 - Code opdelen volgens het **Controller-Service-Repository-patroon** (CSR).
+- Die code ombouwen naar **hexagonal architecture**: ports & adapters, dependency inversion en een kern die niets van HTTP of de database weet.
 - **Objectgeoriënteerd programmeren** in een echt project: classes, constructors, overerving en eigen exceptions.
 - Werken met een **ORM** (Peewee) in plaats van losse SQL.
 - Een **clouddatabase** in Azure opzetten en beveiligd verbinden.
 - **Validatie en foutafhandeling** met de juiste HTTP-statuscodes.
-- **Filteren en pagineren** via query parameters.
 - Werken met **Git, branches en pull requests**.
 
 ## Wat je al moet kennen
@@ -29,7 +29,7 @@ Het doel is niet om Netflix na te bouwen. Het doel is dat je leert hoe een echte
 Je bouwt de applicatie **laag voor laag**. Elke laag levert een werkende applicatie op en bouwt voort op de vorige. Er zit geen planning in dagen aan vast: je gaat in je eigen tempo door en je trainer bepaalt samen met jou waar je stopt.
 
 - **Basis (laag 0 tot en met 2):** dit doet iedereen. Hierna heb je een complete CRUD-API op een clouddatabase.
-- **Uitbreiding (laag 3 tot en met 6):** elke laag voegt iets nieuws toe. Kom je er niet aan toe, dan is dat geen probleem: wat je hebt, blijft werken.
+- **Uitbreiding (laag 3):** je bouwt je werkende app om naar hexagonal architecture. Van buiten verandert er niets, van binnen alles.
 
 **Per laag doe je dit:**
 
@@ -54,10 +54,7 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 | 0 | [Werkplek](laag-0-werkplek.md) | Tools, Azure, database, `.env`, eerste pull request | Basis |
 | 1 | [Postman en het skelet](laag-1-postman-en-skelet.md) | HTTP, Postman, de CSR-lagen volgen | Basis |
 | 2 | [Films](laag-2-films.md) | Eerste volledige CRUD, validatie, foutafhandeling | Basis |
-| 3 | [Series](laag-3-series.md) | One-to-many-relaties, overerving met `BaseRepository` | Uitbreiding |
-| 4 | [Genres, filteren en pagineren](laag-4-genres.md) | Many-to-many-relaties, query parameters | Uitbreiding |
-| 5 | [Gebruikers en profielen](laag-5-gebruikers-en-profielen.md) | Business rules, transacties | Uitbreiding |
-| 6 | [Watchlist en kijkgeschiedenis](laag-6-watchlist-en-kijkgeschiedenis.md) | Complexe regels, alles samenbrengen | Uitbreiding |
+| 3 | [Hexagonal architecture](laag-3-hexagonal.md) | Ports & adapters, dependency inversion, entities, DTO's, Unit of Work | Uitbreiding |
 
 ## Uitgangspunten
 
@@ -69,7 +66,7 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 | Validatie | Pydantic |
 | Database | Azure Database for PostgreSQL, vanaf het begin in de cloud. Er is geen lokale database. |
 | Testen | Postman |
-| Structuur | Controller-Service-Repository, objectgeoriënteerd. Zie [CSR en OOP](../csr-en-oop.md). |
+| Structuur | Controller-Service-Repository in laag 0 tot en met 2, hexagonal architecture vanaf laag 3. Allebei objectgeoriënteerd. Zie [Architectuur](../architectuur.md). |
 | Startpunt | Een skelet met één werkend voorbeeld door alle lagen: de abonnementen. Films en de rest bouw je zelf. |
 | Accounts | Je maakt zelf een gratis Azure-account aan (creditcard of debitcard en telefoonnummer nodig) en gratis accounts bij Postman en GitHub. |
 | Inloggen | Zit niet in dit traject. De API heeft geen wachtwoorden en iedereen mag elk endpoint aanroepen. |
@@ -83,7 +80,6 @@ Deze bronnen gebruik je het hele traject als naslag. Ze zijn in het Engels.
 |---|---|---|
 | [FastAPI-tutorial](https://fastapi.tiangolo.com/tutorial/) | Docs | Alles over routes, parameters en responses |
 | [Peewee-quickstart](https://docs.peewee-orm.com/en/latest/peewee/quickstart.html) | Docs | Modellen en queries |
-| [Peewee-relaties](https://docs.peewee-orm.com/en/latest/peewee/relationships.html) | Docs | Foreign keys en many-to-many |
 | [Peewee met frameworks](https://docs.peewee-orm.com/en/latest/peewee/framework_integration.html) | Docs | Verbindingen beheren in FastAPI |
 | [Overzicht van HTTP (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) | Docs | Wat HTTP is |
 | [HTTP-methodes (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) | Docs | GET, POST, PUT en DELETE |

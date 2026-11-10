@@ -54,7 +54,7 @@ Werk [stap 1 tot en met 5 van de Postman-handleiding](../postman/00-postman-uitl
 
 ### Opdracht
 
-Lees eerst [CSR en OOP](../csr-en-oop.md). Open daarna de bestanden van het skelet en volg `GET /plans/1` van begin tot eind:
+Lees eerst [deel 1 van Architectuur](../architectuur.md), over CSR. Open daarna de bestanden van het skelet en volg `GET /plans/1` van begin tot eind:
 
 1. Waar in `main.py` worden de objecten gemaakt?
 2. Welke methode in de controller wordt aangeroepen?
@@ -73,7 +73,7 @@ Teken het pad op papier of in een tekenprogramma. Zet er ook bij wat er in elke 
 - [ ] Je tekening laat zien hoe `GET /plans/1` en `GET /plans/999` lopen.
 - [ ] Je kunt uitleggen waarom de service geen statuscode kent.
 - [ ] Je kunt het verschil tussen een model en een schema uitleggen.
-- [ ] Je kunt de vier [regels voor Peewee met FastAPI](../csr-en-oop.md) in je eigen woorden uitleggen.
+- [ ] Je kunt de vier [regels voor Peewee met FastAPI](../architectuur.md) in je eigen woorden uitleggen.
 
 ---
 
