@@ -1,7 +1,9 @@
-from app.models.movie import Movie
-from app.schemas.moviecreate import MovieCreate
+from app.movies.adapters.outbound.movie_model import Movie
 
-class MovieRepository:
+#from app.schemas.moviecreate import MovieCreate
+from app.movies.adapters.inbound.movie_schemas import MovieCreate
+
+class PeeweeMovieRepository:
     """Alle queries op films. Hier staan geen regels en geen HTTP."""
 
     def list_all(self) -> list[Movie]:

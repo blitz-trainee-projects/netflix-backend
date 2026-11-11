@@ -24,7 +24,7 @@ Maak het Peewee-model `Movie` volgens [§3.2 van het MVP](../netflix-mvp.md). La
 
 ### Klaar als
 
-- [ ] De tabel `movie` staat in DBeaver, met de juiste kolommen.
+- [ ] De tabel `movie_model.py` staat in DBeaver, met de juiste kolommen.
 - [ ] Je kunt uitleggen hoe een veld in je model een kolom in de tabel wordt.
 
 ---

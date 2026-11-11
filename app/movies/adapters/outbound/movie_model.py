@@ -1,6 +1,6 @@
 from peewee import CharField, IntegerField
 
-from app.models.database_model import DatabaseModel
+from app.shared.adapters.database_model import DatabaseModel
 
 
 class Movie(DatabaseModel):

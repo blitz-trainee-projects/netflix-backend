@@ -1,6 +1,6 @@
 from peewee import CharField, DecimalField, IntegerField
 
-from app.models.database_model import DatabaseModel
+from app.shared.adapters.database_model import DatabaseModel
 
 
 class SubscriptionPlan(DatabaseModel):

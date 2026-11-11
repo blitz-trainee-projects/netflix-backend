@@ -1,17 +1,19 @@
 from app.database import db
-from app.exceptions import NotFoundError
-from app.models.movie import Movie
-from app.repositories.movie_repository import MovieRepository
-from app.schemas.movie_schema import MovieResponse
+from app.shared.domain.errors import NotFoundError
+from app.movies.adapters.outbound.movie_model import Movie
+from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
+#from app.schemas.movie_schema import MovieResponse
+from app.movies.adapters.inbound.movie_schemas import MovieResponse
 
-from app.schemas.moviecreate import MovieCreate
-from app.schemas.movieupdate import MovieUpdate
-
+#from app.schemas.moviecreate import MovieCreate
+#from app.schemas.movieupdate import MovieUpdate
+from app.movies.adapters.inbound.movie_schemas import MovieCreate #nieuwe plek van schemas
+from app.movies.adapters.inbound.movie_schemas import MovieUpdate
 
 class MovieService:
     """De regels rond abonnementen. Hier staan geen queries en geen HTTP."""
 
-    def __init__(self, repository: MovieRepository):
+    def __init__(self, repository: PeeweeMovieRepository):
         self._repository = repository
 
     def list_movies(self) -> list[MovieResponse]:

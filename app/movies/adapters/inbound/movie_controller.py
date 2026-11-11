@@ -1,10 +1,13 @@
 from fastapi import APIRouter
 
-from app.schemas.movie_schema import MovieResponse
-from app.schemas.moviecreate import MovieCreate
-from app.schemas.movieupdate import MovieUpdate
+#from app.schemas.movie_schema import MovieResponse
+#from app.schemas.moviecreate import MovieCreate
+#from app.schemas.movieupdate import MovieUpdate
+from app.movies.adapters.inbound.movie_schemas import MovieResponse
+from app.movies.adapters.inbound.movie_schemas import MovieCreate
+from app.movies.adapters.inbound.movie_schemas import MovieUpdate
 
-from app.services.movie_service import MovieService
+from app.movies.application.movie_service import MovieService
 
 
 class MovieController:

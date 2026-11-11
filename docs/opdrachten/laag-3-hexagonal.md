@@ -41,13 +41,13 @@ Zet de mappen neer uit de [mappenstructuur](../architectuur.md), en verhuis de b
 
 | Nu | Wordt |
 |---|---|
-| `app/controllers/movie_controller.py` | `app/movies/adapters/inbound/movie_controller.py` |
+| `../../app/movies/adapters/inbound/movie_controller.py` | `app/movies/adapters/inbound/movie_controller.py` |
 | `app/schemas/movie_schema.py`, `moviecreate.py` en `movieupdate.py` | Samen in `app/movies/adapters/inbound/movie_schemas.py` |
-| `app/models/movie.py` | `app/movies/adapters/outbound/movie_model.py` |
-| `app/repositories/movie_repository.py` | `app/movies/adapters/outbound/peewee_movie_repository.py`, en de class heet `PeeweeMovieRepository` |
-| `app/services/movie_service.py` | `app/movies/application/movie_service.py` |
-| `app/exceptions.py` | `app/shared/domain/errors.py` |
-| `app/models/database_model.py` | `app/shared/adapters/database_model.py` |
+| `../../app/movies/adapters/outbound/movie_model.py` | `app/movies/adapters/outbound/movie_model.py` |
+| `../../app/movies/adapters/outbound/peewee_movie_repository.py` | `app/movies/adapters/outbound/peewee_movie_repository.py`, en de class heet `PeeweeMovieRepository` |
+| `../../app/movies/application/movie_service.py` | `app/movies/application/movie_service.py` |
+| `../../app/shared/domain/errors.py` | `app/shared/domain/errors.py` |
+| `../../app/shared/adapters/database_model.py` | `app/shared/adapters/database_model.py` |
 
 Verhuis een bestand met **Refactor** → **Move** (`F6`) en hernoem met **Refactor** → **Rename** (`Shift+F6`). Dan past PyCharm de imports voor je aan. Vergeet de lege `__init__.py`-bestanden niet.
 
@@ -83,7 +83,7 @@ Gebruik de entity in deze stap nog nergens. Dat komt in 3.3.
 
 ### Klaar als
 
-- [ ] `movie.py` importeert niets van peewee, fastapi of pydantic.
+- [ ] `movie_model.py` importeert niets van peewee, fastapi of pydantic.
 - [ ] Een `Movie` met een ongeldige waarde kan niet bestaan.
 - [ ] Je Postman-collectie heeft een nieuwe test: een film met een `release_year` van twee jaar verder geeft een 422.
 
@@ -180,7 +180,7 @@ Doe dit één voor één en herstel het daarna.
 
 1. Haal één methode weg uit `PeeweeMovieRepository`. Start de app. Wat gebeurt er, en wanneer? Wat zou er zonder `ABC` gebeuren?
 2. Zet in `make_movie` direct na het opslaan van de film `raise Exception("test")`. Maak een film aan in Postman en kijk in DBeaver. Staat de film erin? Waarom wel of niet?
-3. Zet in `movie.py` een import van `MovieResponse`. Werkt de app nog? Wat is dan het probleem, en hoe vind je het?
+3. Zet in `movie_model.py` een import van `MovieResponse`. Werkt de app nog? Wat is dan het probleem, en hoe vind je het?
 
 ### Klaar als
 

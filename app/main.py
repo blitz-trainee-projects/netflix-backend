@@ -5,16 +5,17 @@ from fastapi.responses import JSONResponse
 
 from app.controllers.plan_controller import PlanController
 from app.database import db
-from app.exceptions import NotFoundError
+from app.shared.domain.errors import NotFoundError
 from app.models.subscription_plan import SubscriptionPlan
 from app.repositories.plan_repository import PlanRepository
 from app.services.plan_service import PlanService
 
 #nieuwe imports van laag 2 en hoger
-from app.models.movie import Movie
-from app.repositories.movie_repository import MovieRepository
-from app.services.movie_service import MovieService
-from app.controllers.movie_controller import MovieController
+from app.movies.adapters.outbound.movie_model import Movie
+from app.movies.application.movie_service import MovieService
+from app.movies.adapters.inbound.movie_controller import MovieController
+
+from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository #aangepast, niet mee met refractor
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
 TABLES = [SubscriptionPlan,Movie]
@@ -24,7 +25,7 @@ plan_repository = PlanRepository()
 plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
 
-movie_repository = MovieRepository()
+movie_repository = PeeweeMovieRepository()     ## niet zeker of dit werkt
 movie_service = MovieService(movie_repository)
 movie_controller = MovieController(movie_service)
 

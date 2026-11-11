@@ -120,8 +120,8 @@ app.include_router(plan_controller.router)
 CSR is een goed begin: HTTP, regels en queries staan elk op hun eigen plek. Maar kijk eens naar de imports bovenin `MovieService`:
 
 ```python
-from app.database import db                       # Peewee
-from app.models.movie import Movie                # Peewee
+from app.database import db  # Peewee
+from app.movies.adapters.outbound.movie_model import Movie  # Peewee
 from app.schemas.movie_schema import MovieResponse  # Pydantic
 ```
 
