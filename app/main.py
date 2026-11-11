@@ -26,8 +26,8 @@ plan_repository = PlanRepository()
 plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
 
-movie_repository = PeeweeMovieRepository()
-movie_service = MovieService(movie_repository)
+peewee_movie_repository = PeeweeMovieRepository()
+movie_service = MovieService(peewee_movie_repository)
 movie_controller = MovieController(movie_service)
 
 

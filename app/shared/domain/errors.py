@@ -6,4 +6,4 @@ class NotFoundError(AppError):
     """Het gevraagde bestaat niet. main.py maakt hier een 404 van."""
 
 class BusinessRuleError(AppError):
-    """Er klopt een regel niet. main.py maakt hier een 422 van."""
+    """Er kwordt een regel overschreden. main.py maakt hier een 422 van."""

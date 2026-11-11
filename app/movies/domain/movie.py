@@ -23,3 +23,13 @@ class Movie:
             raise BusinessRuleError("Film moet meer dan 0 minuten lang duren.")
         if self.minimum_age not in([0, 6, 9, 12, 14, 16, 18]):
             raise BusinessRuleError("Dit is geen geldige leeftijdscategorie.")
+
+    def change_details(self,new_details: list):
+        # geef lijst met nieuwe info mee. Dit moet in lijst omdat domain geen enkel databestand
+        # gemaakt voor dit project mag zien.
+        self.id = self.id #mss niet nodig, maar om zeker te zijn dat er geen nieuwe id komt
+        self.title = new_details[0]
+        self.title = new_details[1]
+        self.title = new_details[2]
+        self.title = new_details[3]
+        self.title = new_details[4]
