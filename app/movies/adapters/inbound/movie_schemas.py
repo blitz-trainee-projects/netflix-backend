@@ -22,10 +22,10 @@ class MovieCreate(BaseModel):
     #valideer de waardes van opgegeven informatie
     title: str = Field(min_length=1, max_length=200)
     description: str|None
-    release_year: int = Field(gt=1887, lt=2027) #does not look at current year, only correct in 2026
-    duration_minutes: int = Field(gt=0)
-    minimum_age: Literal[0, 6, 9, 12, 14, 16, 18] = Field()
-
+    release_year: int #= Field(gt=1887, lt=2027)
+    duration_minutes: int #= Field(gt=0)
+    #minimum_age: Literal[0, 6, 9, 12, 14, 16, 18] = Field()
+    minimum_age: int
 
 class MovieUpdate(MovieCreate):
     pass
