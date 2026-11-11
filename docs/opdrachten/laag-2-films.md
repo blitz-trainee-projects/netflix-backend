@@ -125,7 +125,7 @@ Werk [stap 6 tot en met 8 van de Postman-handleiding](../postman/00-postman-uitl
 
 Doe dit één voor één en herstel het daarna.
 
-1. Haal `with db:` weg uit één methode van de service. Werkt het nog? Lees wat er volgens de [regels voor Peewee met FastAPI](../csr-en-oop.md) nu misgaat.
+1. Haal `with db:` weg uit één methode van de service. Werkt het nog? Lees wat er volgens de [regels voor Peewee met FastAPI](../architectuur.md) nu misgaat.
 2. Verander één controllermethode in `async def`. Waarom merk je dit nu nog niet, en waarom is het toch fout?
 3. Geef vanuit de service een model terug in plaats van een schema. Wat zou er misgaan zodra het model relaties heeft?
 
@@ -150,4 +150,4 @@ Dit is de laatste **basislaag**. Hierna heb je een complete backend. Bespreek me
 
 ---
 
-[← Laag 1 – Postman en het skelet](laag-1-postman-en-skelet.md) · [Laag 3 – Series →](laag-3-series.md)
+[← Laag 1 – Postman en het skelet](laag-1-postman-en-skelet.md) · [Laag 3 – Hexagonal architecture →](laag-3-hexagonal.md)

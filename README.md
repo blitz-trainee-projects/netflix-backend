@@ -8,7 +8,7 @@ Je bouwt de backend van een videodienst zoals Netflix, in Python. Er is geen fro
 
 1. Lees de [introductie](docs/opdrachten/00-introductie.md).
 2. Lees het [MVP-document](docs/netflix-mvp.md): wat de applicatie moet kunnen.
-3. Lees de [uitleg over CSR en OOP](docs/csr-en-oop.md): hoe de code in elkaar zit.
+3. Lees de [uitleg over de architectuur](docs/architectuur.md): hoe de code in elkaar zit.
 4. Start met [laag 0 – Werkplek](docs/opdrachten/laag-0-werkplek.md).
 
 ## Lagen
@@ -20,10 +20,7 @@ Elke laag levert een werkende applicatie op. Je werkt ze op volgorde af en stopt
 | 0 | [Werkplek](docs/opdrachten/laag-0-werkplek.md) | Basis |
 | 1 | [Postman en het skelet](docs/opdrachten/laag-1-postman-en-skelet.md) | Basis |
 | 2 | [Films](docs/opdrachten/laag-2-films.md) | Basis |
-| 3 | [Series](docs/opdrachten/laag-3-series.md) | Uitbreiding |
-| 4 | [Genres, filteren en pagineren](docs/opdrachten/laag-4-genres.md) | Uitbreiding |
-| 5 | [Gebruikers en profielen](docs/opdrachten/laag-5-gebruikers-en-profielen.md) | Uitbreiding |
-| 6 | [Watchlist en kijkgeschiedenis](docs/opdrachten/laag-6-watchlist-en-kijkgeschiedenis.md) | Uitbreiding |
+| 3 | [Hexagonal architecture](docs/opdrachten/laag-3-hexagonal.md) | Uitbreiding |
 
 ## Handleidingen
 
@@ -36,6 +33,8 @@ Elke laag levert een werkende applicatie op. Je werkt ze op volgorde af en stopt
 | [Postman – uitleg](docs/postman/00-postman-uitleg.md) | Laag 1 en verder |
 
 ## Structuur
+
+Zo ziet het skelet eruit. In [laag 3](docs/opdrachten/laag-3-hexagonal.md) bouw je het om naar hexagonal architecture, met een map per feature. Hoe dat eruitziet, staat in de [architectuur](docs/architectuur.md).
 
 ```
 netflix-backend/
