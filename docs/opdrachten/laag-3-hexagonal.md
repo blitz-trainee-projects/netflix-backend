@@ -51,6 +51,8 @@ Zet de mappen neer uit de [mappenstructuur](../architectuur.md), en verhuis de b
 
 Verhuis een bestand met **Refactor** → **Move** (`F6`) en hernoem met **Refactor** → **Rename** (`Shift+F6`). Dan past PyCharm de imports voor je aan. Vergeet de lege `__init__.py`-bestanden niet.
 
+> **Let op.** Zet in het venster van **Move** en **Rename** het vinkje **Search for text occurrences** uit. Staat het aan, dan past PyCharm ook bestandsnamen aan in gewone tekst, zoals deze opdrachten. Controleer voor je commit in het venster **Commit** of je alleen bestanden in `app/` hebt gewijzigd.
+
 Plans laat je voorlopig staan waar ze staan. Die doe je in stap 3.6.
 
 ### Klaar als
@@ -95,9 +97,9 @@ Gebruik de entity in deze stap nog nergens. Dat komt in 3.3.
 
 Nu draai je de afhankelijkheid om.
 
-1. Maak in `app/movies/application/movie_repository.py` de port `MovieRepository`: een abstracte class die erft van `ABC`. Bedenk welke methodes de service nodig heeft, en maak ze `@abstractmethod`. De methodes werken met de entity `Movie`, niet met het Peewee-model en niet met een schema.
+1. Maak in `app/movies/application/movie_repository.py` de port `MovieRepository`: een abstracte class die erft van `ABC`. Bedenk welke methodes de service nodig heeft, en maak ze `@abstractmethod`. De methodes werken met de entity `Movie`, niet met het Peewee-model en niet met een schema. Er gaat een `Movie` in en er komt een `Movie` uit. Een nieuwe film die nog niet is opgeslagen, is een `Movie` met `id=None`.
 2. Laat `PeeweeMovieRepository` erven van de port. De adapter zet het Peewee-model om naar een entity en terug. Een Peewee-model komt de adapter niet meer uit.
-3. Laat `MovieService` de port binnenkrijgen in plaats van de Peewee-class. De service roept nooit meer zelf `Movie.get_or_none` of een andere query aan.
+3. Laat `MovieService` de port binnenkrijgen in plaats van de Peewee-class. De service roept nooit meer zelf `Movie.get_or_none` of een andere query aan. De service krijgt in deze stap nog Pydantic-schema's binnen, en maakt daar zelf een entity van. In 3.4 komen daar DTO's tussen.
 4. Maak in `main.py` een `PeeweeMovieRepository` en geef die mee aan de service. `main.py` is het enige bestand dat weet dat het Peewee is.
 
 Bij het wijzigen van een film moet je kiezen: maak je een nieuwe `Movie` met hetzelfde `id`, of krijgt de entity een methode om zichzelf te wijzigen? Kies, en zorg dat de regels uit 3.2 ook bij wijzigen gelden.
