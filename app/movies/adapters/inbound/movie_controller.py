@@ -33,7 +33,8 @@ class MovieController:
         return self._service.get_movie(movie_id)
 
     def make_movie(self,movie_details: MovieCreate) -> MovieResponse:
-        return self._service.make_movie(movie_details)
+        ## zet hier schema om in DTO
+        return self._service.make_movie(movie_details) #maak schema van DTO
 
     def update_movie(self, movie_details: MovieUpdate, movie_id: int) -> None:
         self._service.update_movie(movie_details, movie_id)

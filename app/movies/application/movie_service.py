@@ -34,8 +34,9 @@ class MovieService:
 
     def make_movie(self,movie_details: MovieCreate ) -> MovieResponse:
         with db:
+            ## Zet hier DTO om in entity, waar repository mee kan werken
             movie = self._repository.create(movie_details)
-            return MovieResponse.model_validate(movie)
+            return MovieResponse.model_validate(movie) #zet entity om in DTO
 
     def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
         with db:
