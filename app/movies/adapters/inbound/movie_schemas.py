@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
-from pydantic import BaseModel, Field
-from typing import Literal
+from pydantic import Field
+#from typing import Literal
 
 class MovieResponse(BaseModel):
     """Wat de API teruggeeft over een film."""
