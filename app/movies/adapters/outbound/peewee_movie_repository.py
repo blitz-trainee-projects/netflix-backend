@@ -1,14 +1,19 @@
-from app.movies.adapters.outbound.movie_model import Movie
+from app.movies.adapters.outbound.movie_model import MovieModel
 
 #from app.schemas.moviecreate import MovieCreate
-from app.movies.adapters.inbound.movie_schemas import MovieCreate
+#from app.movies.adapters.inbound.movie_schemas import MovieCreate
 
-from app.movies.application.movie_repository import MovieRepository
+from app.movies.application.movie_repository import MovieRepository ##erven, niet importeren
+from app.movies.domain.movie import Movie
+
+##gebruik MovieModel om te communiceren met de db. Zet Movie om in model, en zet weer terug voordat je teruggeeft aan port
 
 class PeeweeMovieRepository(MovieRepository):
     """Alle queries op films. Hier staan geen regels en geen HTTP."""
 
     def list_all(self) -> list[Movie]:
+        ## zet Movie om in MovieModel (maak hier ook een ID), en daarna weer terug
+        ## Hoe verander je MovieModel in Movie
         return list(Movie.select().order_by(Movie.id))
 
     def get_by_id(self, movie_id: int) -> Movie | None:

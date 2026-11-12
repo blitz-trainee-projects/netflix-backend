@@ -27,7 +27,7 @@ plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
 
 peewee_movie_repository = PeeweeMovieRepository()
-movie_service = MovieService(peewee_movie_repository)
+movie_service = MovieService(peewee_movie_repository) #geeft adapters mee: repository en UOW
 movie_controller = MovieController(movie_service)
 
 

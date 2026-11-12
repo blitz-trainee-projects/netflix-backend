@@ -1,16 +1,14 @@
-from app.database import db
 from app.shared.domain.errors import NotFoundError
-from app.movies.adapters.outbound.movie_model import Movie
+#from app.movies.adapters.outbound.movie_model import MovieModel
+from app.movies.domain.movie import Movie
 
-#from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
+#ports
 from app.movies.application.movie_repository import MovieRepository
+from app.database import db
 
-#from app.schemas.movie_schema import MovieResponse
+#dit worden nog DTOs
 from app.movies.adapters.inbound.movie_schemas import MovieResponse
-
-#from app.schemas.moviecreate import MovieCreate
-#from app.schemas.movieupdate import MovieUpdate
-from app.movies.adapters.inbound.movie_schemas import MovieCreate #nieuwe plek van schemas
+from app.movies.adapters.inbound.movie_schemas import MovieCreate
 from app.movies.adapters.inbound.movie_schemas import MovieUpdate
 
 class MovieService:
@@ -23,19 +21,18 @@ class MovieService:
         # `with db:` opent de verbinding, start een transactie en sluit alles weer af.
         with db:
             movies = self._repository.list_all()
-            return [MovieResponse.model_validate(movie) for movie in movies]
+            return [MovieResponse.model_validate(movie) for movie in movies] ## werkt model validate wel met Movie entiteit? #te maken met DTOs
 
     def get_movie(self, movie_id: int) -> MovieResponse:
         with db:
             movie = self._repository.get_by_id(movie_id)
             if movie is None:
                 raise NotFoundError(f"Film {movie_id} bestaat niet")
-            return MovieResponse.model_validate(movie) #zet model om in schema van type MovieResponse
+            return MovieResponse.model_validate(movie)
 
     def make_movie(self,movie_details: MovieCreate ) -> MovieResponse:
         with db:
             movie = self._repository.create(movie_details)
-            # eigenlijk moet ik hierboven niet movie_details meegeven, omdat het nog een schema is.
             return MovieResponse.model_validate(movie)
 
     def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
@@ -51,4 +48,3 @@ class MovieService:
             if movie is None:
                 raise NotFoundError(f"Film {movie_id} bestaat niet")
             self._repository.delete(movie)
-            #do something to give useful HTTP if movie does not exist
