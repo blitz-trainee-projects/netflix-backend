@@ -1,3 +1,4 @@
+## mag geen pydantic of andere library kennen, dus wat kan je importeren?
 
 class MovieInput:
     #id: int
