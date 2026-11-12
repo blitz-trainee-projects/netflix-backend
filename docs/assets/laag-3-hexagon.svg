@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 560" width="1030" height="560" role="img" aria-label="Imports van de films-feature aan het eind van laag 3">
+<rect width="1030" height="560" fill="#ffffff"/>
+<defs>
+<marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f6f5a"/></marker>
+<marker id="a-http" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker>
+</defs>
+<text x="135" y="92" text-anchor="middle" fill="#5d6679" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9">DRIVING ADAPTERS</text>
+<text x="905" y="20" text-anchor="middle" fill="#5d6679" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9">DRIVEN ADAPTERS</text>
+<polygon points="270,320 385.0,110 615.0,110 730,320 615.0,530 385.0,530" fill="#e7eefc" stroke="#7c96d6" stroke-width="1.5"/>
+<polygon points="385,320 442.5,232 557.5,232 615,320 557.5,408 442.5,408" fill="#d5e2fb" stroke="#4f70c4" stroke-width="1.2"/>
+<text x="500" y="128" text-anchor="middle" fill="#4f70c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9">KERN · APPLICATION</text>
+<text x="500" y="252" text-anchor="middle" fill="#4f70c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9">DOMAIN</text>
+<path d="M95,136 L95,190" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#a-http)"/>
+<path d="M135,230 L135,300" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M230,205 C320,205 340,160 425,160" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M230,222 C330,240 340,470 440,470" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M575,165 C600,165 585,210 605,210" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M500,180 L500,268" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M440,180 C350,240 360,440 455,440" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M560,180 C600,250 610,330 640,330" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M620,230 C620,282 595,285 555,285" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M820,210 L755,210" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M905,190 L905,140" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M905,100 L905,70" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M830,230 C700,300 640,300 555,294" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M820,330 L790,330" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<path d="M990,330 C1016,330 1016,50 990,50" fill="none" stroke="#3f6f5a" stroke-width="1.6" marker-end="url(#a-ok)"/>
+<text x="787" y="202" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6679">erft van</text>
+<text x="805" y="302" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6679">erft van</text>
+<rect x="40" y="30" width="190" height="40" rx="6" fill="none" stroke="#c9cfdb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="135.0" y="48.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">main.py</text>
+<text x="135.0" y="62.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">koppelt alles aan elkaar</text>
+<rect x="40" y="106" width="110" height="30" rx="6" fill="none" stroke="#9aa3b5" stroke-width="1.2"/>
+<text x="95.0" y="125.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">Postman</text>
+<rect x="40" y="190" width="190" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="135.0" y="208.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">movie_controller.py</text>
+<text x="135.0" y="222.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">FastAPI</text>
+<rect x="40" y="300" width="190" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="135.0" y="318.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">movie_schemas.py</text>
+<text x="135.0" y="332.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">Pydantic</text>
+<rect x="425" y="140" width="150" height="40" rx="6" fill="#ffffff" stroke="#7c96d6" stroke-width="1.2"/>
+<text x="500.0" y="158.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">MovieService</text>
+<text x="500.0" y="172.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">application</text>
+<rect x="440" y="440" width="120" height="40" rx="6" fill="#ffffff" stroke="#7c96d6" stroke-width="1.2"/>
+<text x="500.0" y="458.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">movie_dtos.py</text>
+<text x="500.0" y="472.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">MovieInput / Output</text>
+<rect x="605" y="190" width="150" height="40" rx="6" fill="#fff6dc" stroke="#c99a1e" stroke-width="1.2"/>
+<text x="680.0" y="208.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">MovieRepository</text>
+<text x="680.0" y="222.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">port</text>
+<rect x="640" y="310" width="150" height="40" rx="6" fill="#fff6dc" stroke="#c99a1e" stroke-width="1.2"/>
+<text x="715.0" y="328.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">UnitOfWork</text>
+<text x="715.0" y="342.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">port</text>
+<rect x="445" y="268" width="110" height="34" rx="6" fill="#ffffff" stroke="#4f70c4" stroke-width="1.2"/>
+<text x="500.0" y="283.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">Movie</text>
+<text x="500.0" y="297.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">entity</text>
+<rect x="445" y="322" width="110" height="32" rx="6" fill="#ffffff" stroke="#4f70c4" stroke-width="1.2"/>
+<text x="500.0" y="342.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">errors.py</text>
+<rect x="820" y="30" width="170" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="905.0" y="48.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">database.py</text>
+<text x="905.0" y="62.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">db → PostgreSQL</text>
+<rect x="820" y="100" width="170" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="905.0" y="118.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">movie_model.py</text>
+<text x="905.0" y="132.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">Peewee-model</text>
+<rect x="820" y="190" width="170" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="905.0" y="208.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">PeeweeMovieRepository</text>
+<text x="905.0" y="222.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">Peewee</text>
+<rect x="820" y="310" width="170" height="40" rx="6" fill="#eef0f4" stroke="#c9cfdb" stroke-width="1.2"/>
+<text x="905.0" y="328.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1b2233">PeeweeUnitOfWork</text>
+<text x="905.0" y="342.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#5d6679">Peewee</text>
+</svg>

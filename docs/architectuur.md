@@ -184,6 +184,12 @@ Eén regel maakt het hele patroon: **alle imports wijzen naar binnen.**
 | `adapters/` | `application/`, `domain/`, en alles wat de adapter nodig heeft | — |
 | `main.py` | Alles. Hier wordt alles aan elkaar gekoppeld. | — |
 
+Zo zien de imports van de films-feature eruit aan het eind van laag 3. Elke pijl betekent *dit bestand importeert dat bestand*. Elke pijl die de rand van de kern kruist, wijst naar binnen. Niet getekend: `main.py` importeert alles, en iedereen in de kern mag `errors.py` gebruiken.
+
+<img src="assets/laag-3-hexagon.svg" alt="De films-feature na laag 3: links de controller en schema's, in het midden de kern met MovieService, de DTO's, de ports MovieRepository en UnitOfWork en de entity Movie, rechts de Peewee-adapters en database.py. Alle pijlen over de rand van de kern wijzen naar binnen." width="100%">
+
+Maak jouw eigen versie van dit plaatje voor je code zoals die nu is. Elke pijl die bij jou naar buiten wijst, moet nog weg.
+
 Je controleert dit zonder terminal: druk in PyCharm op `Ctrl+Shift+F`, zoek op `peewee` en kies bij **Directory** de map `app/movies/domain`. Er mag niets gevonden worden. Herhaal dat voor `fastapi`, `pydantic` en `app.database`, en daarna voor de map `application`.
 
 ### Dependency inversion
