@@ -10,8 +10,18 @@ class MovieSchemaMapper:
 
     @staticmethod
     def to_input(schema: MovieCreate | MovieUpdate) -> MovieInput:
-        pass
+        return MovieInput(title=schema.title,
+                          description=schema.description,
+                          release_year=schema.release_year,
+                          duration_minutes=schema.duration_minutes,
+                          minimum_age=schema.minimum_age
+                          )
 
     @staticmethod
     def to_response(output: MovieOutput) -> MovieResponse:
-        pass
+        return MovieResponse(title=output.title,
+                            description=output.description,
+                            release_year=output.release_year,
+                            duration_minutes=output.duration_minutes,
+                            minimum_age=output.minimum_age
+                            )
