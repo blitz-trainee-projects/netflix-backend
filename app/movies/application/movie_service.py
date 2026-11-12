@@ -1,6 +1,6 @@
 from app.shared.domain.errors import NotFoundError
 #from app.movies.adapters.outbound.movie_model import MovieModel
-from app.movies.domain.movie import Movie
+from app.movies.domain.domain_movie import DomainMovie
 
 #ports
 from app.movies.application.movie_repository import MovieRepository
@@ -16,12 +16,14 @@ class MovieService:
 
     def __init__(self, repository: MovieRepository): ##krijgt nu port binnen, maar code nog niet aangepast om hiermee om te gaan
         self._repository = repository
+        #self.uow
 
     def list_movies(self) -> list[MovieResponse]:
         # `with db:` opent de verbinding, start een transactie en sluit alles weer af.
         with db:
             movies = self._repository.list_all()
-            return [MovieResponse.model_validate(movie) for movie in movies] ## werkt model validate wel met Movie entiteit? #te maken met DTOs
+            return [MovieResponse.model_validate(movie) for movie in movies]
+            ## werkt model validate wel met Movie entiteit? #moet uiteindelijk DTOs teruggeven #hoe dan valideren?
 
     def get_movie(self, movie_id: int) -> MovieResponse:
         with db:
@@ -37,14 +39,14 @@ class MovieService:
 
     def update_movie(self,movie_details: MovieUpdate, movie_id: int) -> None:
         with db:
-            movie = Movie.get_or_none(Movie.id == movie_id)
+            movie = DomainMovie.get_or_none(DomainMovie.id == movie_id)
             if movie is None:
                 raise NotFoundError(f"Film {movie_id} bestaat niet")
             self._repository.update(movie, movie_details)
 
     def delete_movie(self, movie_id: int) -> None:
         with db:
-            movie = Movie.get_or_none(Movie.id == movie_id)
+            movie = DomainMovie.get_or_none(DomainMovie.id == movie_id)
             if movie is None:
                 raise NotFoundError(f"Film {movie_id} bestaat niet")
             self._repository.delete(movie)

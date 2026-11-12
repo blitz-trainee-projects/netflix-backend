@@ -61,11 +61,11 @@ Plans laat je voorlopig staan waar ze staan. Die doe je in stap 3.6.
 
 ---
 
-## 3.2 De entity `Movie`
+## 3.2 De entity `DomainMovie`
 
 ### Opdracht
 
-Maak in `app/movies/domain/movie.py` een `dataclass` `Movie`, met dezelfde velden als in [§3.2 van het MVP](../netflix-mvp.md) plus een `id`.
+Maak in `../../app/movies/domain/domain_movie.py` een `dataclass` `DomainMovie`, met dezelfde velden als in [§3.2 van het MVP](../netflix-mvp.md) plus een `id`.
 
 Verhuis deze regels uit je Pydantic-schema's naar de entity:
 
@@ -84,7 +84,7 @@ Gebruik de entity in deze stap nog nergens. Dat komt in 3.3.
 ### Klaar als
 
 - [ ] `movie_model.py` importeert niets van peewee, fastapi of pydantic.
-- [ ] Een `Movie` met een ongeldige waarde kan niet bestaan.
+- [ ] Een `DomainMovie` met een ongeldige waarde kan niet bestaan.
 - [ ] Je Postman-collectie heeft een nieuwe test: een film met een `release_year` van twee jaar verder geeft een 422.
 
 ---
@@ -95,17 +95,17 @@ Gebruik de entity in deze stap nog nergens. Dat komt in 3.3.
 
 Nu draai je de afhankelijkheid om.
 
-1. Maak in `app/movies/application/movie_repository.py` de port `MovieRepository`: een abstracte class die erft van `ABC`. Bedenk welke methodes de service nodig heeft, en maak ze `@abstractmethod`. De methodes werken met de entity `Movie`, niet met het Peewee-model en niet met een schema.
+1. Maak in `app/movies/application/movie_repository.py` de port `MovieRepository`: een abstracte class die erft van `ABC`. Bedenk welke methodes de service nodig heeft, en maak ze `@abstractmethod`. De methodes werken met de entity `DomainMovie`, niet met het Peewee-model en niet met een schema.
 2. Laat `PeeweeMovieRepository` erven van de port. De adapter zet het Peewee-model om naar een entity en terug. Een Peewee-model komt de adapter niet meer uit.
 3. Laat `MovieService` de port binnenkrijgen in plaats van de Peewee-class. De service roept nooit meer zelf `Movie.get_or_none` of een andere query aan.
 4. Maak in `main.py` een `PeeweeMovieRepository` en geef die mee aan de service. `main.py` is het enige bestand dat weet dat het Peewee is.
 
-Bij het wijzigen van een film moet je kiezen: maak je een nieuwe `Movie` met hetzelfde `id`, of krijgt de entity een methode om zichzelf te wijzigen? Kies, en zorg dat de regels uit 3.2 ook bij wijzigen gelden.
+Bij het wijzigen van een film moet je kiezen: maak je een nieuwe `DomainMovie` met hetzelfde `id`, of krijgt de entity een methode om zichzelf te wijzigen? Kies, en zorg dat de regels uit 3.2 ook bij wijzigen gelden.
 
 ### Klaar als
 
 - [ ] `movie_service.py` importeert niets meer uit `adapters/`.
-- [ ] De service werkt alleen met de entity `Movie`, nooit met het Peewee-model.
+- [ ] De service werkt alleen met de entity `DomainMovie`, nooit met het Peewee-model.
 - [ ] Alle Postman-tests zijn groen.
 - [ ] Je kunt aanwijzen welke pijl er nu andersom wijst dan in laag 2.
 
@@ -126,7 +126,7 @@ Kijk in de tabel [Vier soorten datacontainers](../architectuur.md) wie wat verta
 ### Klaar als
 
 - [ ] `movie_service.py` importeert niets van pydantic.
-- [ ] De controller kent de entity `Movie` niet.
+- [ ] De controller kent de entity `DomainMovie` niet.
 - [ ] Alle Postman-tests zijn groen.
 
 ---

@@ -4,7 +4,7 @@ from app.shared.domain.errors import BusinessRuleError
 from datetime import date
 
 @dataclass
-class Movie:
+class DomainMovie:
 
     id: int
     title: str

@@ -18,7 +18,7 @@
 
 ### Opdracht
 
-Maak het Peewee-model `Movie` volgens [§3.2 van het MVP](../netflix-mvp.md). Laat het erven van `DatabaseModel`, net als `SubscriptionPlan`. Voeg het toe aan de lijst `TABLES` in `main.py`, zodat de tabel bij het starten wordt aangemaakt.
+Maak het Peewee-model `DomainMovie` volgens [§3.2 van het MVP](../netflix-mvp.md). Laat het erven van `DatabaseModel`, net als `SubscriptionPlan`. Voeg het toe aan de lijst `TABLES` in `main.py`, zodat de tabel bij het starten wordt aangemaakt.
 
 > **Let op.** `create_tables` maakt alleen tabellen aan die nog niet bestaan. Wijzig je later een veld van een bestaande tabel, dan gebeurt er niets. Verwijder de tabel in dat geval in DBeaver, dan maakt de app hem opnieuw aan. Je testgegevens zijn dan wel weg.
 

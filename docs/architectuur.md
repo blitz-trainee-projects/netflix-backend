@@ -51,7 +51,7 @@ Daarnaast zijn er twee soorten datacontainers:
 
 | Soort | Map | Waarvoor | Voorbeeld |
 |---|---|---|---|
-| **Model** (Peewee) | `app/models/` | Beschrijft een tabel | `Movie` |
+| **Model** (Peewee) | `app/models/` | Beschrijft een tabel | `DomainMovie` |
 | **Schema** (Pydantic) | `app/schemas/` | Beschrijft wat er in en uit de API gaat, en valideert dat | `MovieCreate`, `MovieResponse` |
 
 Ze lijken op elkaar, maar hebben een ander doel. Een tabel kan velden hebben die je niet naar buiten wilt sturen, en een request bevat bijvoorbeeld nog geen `id`.

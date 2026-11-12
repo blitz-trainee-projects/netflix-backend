@@ -35,7 +35,7 @@ Het skelet vult deze tabel bij het starten met drie abonnementen: Basis, Standaa
 
 ### 3.2 Films (laag 2)
 
-**`Movie`**
+**`DomainMovie`**
 
 | Veld | Type | Regels |
 |---|---|---|
@@ -67,7 +67,7 @@ Het skelet vult deze tabel bij het starten met drie abonnementen: Basis, Standaa
 
 ## 5. Regels
 
-Tot en met laag 2 staan de regels van een film in de Pydantic-schema's. Vanaf [laag 3](opdrachten/laag-3-hexagonal.md) staan ze in de entity `Movie`, in de kern van de app. Pydantic controleert dan alleen nog de vorm: welke velden er zijn, welk type ze hebben en hoe lang de titel is.
+Tot en met laag 2 staan de regels van een film in de Pydantic-schema's. Vanaf [laag 3](opdrachten/laag-3-hexagonal.md) staan ze in de entity `DomainMovie`, in de kern van de app. Pydantic controleert dan alleen nog de vorm: welke velden er zijn, welk type ze hebben en hoe lang de titel is.
 
 Een overtreden regel geeft in beide gevallen een 422, zodat je Postman-tests niet hoeven te veranderen.
 
