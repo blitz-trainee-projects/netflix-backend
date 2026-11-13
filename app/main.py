@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 
 from app.controllers.plan_controller import PlanController
 from app.database import db
+from app.shared.adapters import peewee_unit_of_work
 from app.shared.domain.errors import NotFoundError
 from app.shared.domain.errors import BusinessRuleError #nieuw in hexa
 from app.models.subscription_plan import SubscriptionPlan
@@ -16,7 +17,8 @@ from app.movies.adapters.outbound.movie_model import MovieModel
 from app.movies.application.movie_service import MovieService
 from app.movies.adapters.inbound.movie_controller import MovieController
 
-from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository #aangepast, niet mee met refractor
+from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
+from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
 TABLES = [SubscriptionPlan,MovieModel]
@@ -26,8 +28,11 @@ plan_repository = PlanRepository()
 plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
 
+#adapters
 peewee_movie_repository = PeeweeMovieRepository()
-movie_service = MovieService(peewee_movie_repository) #geeft adapters mee: repository en later ook UOW
+peewee_unit_of_work = PeeWeeUnitOfWork()
+
+movie_service = MovieService(peewee_movie_repository, peewee_unit_of_work) #geeft adapters mee
 movie_controller = MovieController(movie_service)
 
 
