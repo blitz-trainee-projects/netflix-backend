@@ -19,7 +19,8 @@ class MovieSchemaMapper:
 
     @staticmethod
     def to_response(output: MovieOutput) -> MovieResponse:
-        return MovieResponse(title=output.title,
+        return MovieResponse(id=output.id,
+                            title=output.title,
                             description=output.description,
                             release_year=output.release_year,
                             duration_minutes=output.duration_minutes,

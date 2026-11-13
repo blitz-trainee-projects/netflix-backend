@@ -6,7 +6,7 @@ from datetime import date
 @dataclass
 class DomainMovie:
 
-    id: int
+    id: int|None
     title: str
     description: str|None
     release_year: int
