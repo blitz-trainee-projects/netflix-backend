@@ -4,7 +4,7 @@ from app.database import db
 class PeeWeeUnitOfWork(UnitOfWork):
     """Adapter voor Unit of work."""
 
-    def __enter__(self) -> "UnitOfWork":
+    def __enter__(self):
         db.__enter__()
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:
