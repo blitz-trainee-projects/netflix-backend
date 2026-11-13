@@ -12,14 +12,14 @@ from app.repositories.plan_repository import PlanRepository
 from app.services.plan_service import PlanService
 
 #nieuwe imports van laag 2 en hoger
-from app.movies.adapters.outbound.movie_model import Movie
+from app.movies.adapters.outbound.movie_model import MovieModel
 from app.movies.application.movie_service import MovieService
 from app.movies.adapters.inbound.movie_controller import MovieController
 
 from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository #aangepast, niet mee met refractor
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
-TABLES = [SubscriptionPlan,Movie]
+TABLES = [SubscriptionPlan,MovieModel]
 
 # Hier worden alle objecten gemaakt en aan elkaar gekoppeld (dependency injection).
 plan_repository = PlanRepository()
