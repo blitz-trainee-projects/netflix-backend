@@ -14,8 +14,9 @@ class PeeweeMovieRepository(MovieRepository):
         return [MovieModelMapper.to_entity(movie, movie.id) for movie in allMovies]
 
     def get_by_id(self, movie_id: int) -> DomainMovie | None:
-        row :MovieModel = MovieModel.get_by_id(movie_id)
-        ## Wat gebeurt er als er geen film is met deze ID --> Implementeer en geef None terug als niet bestaat
+        row = MovieModel.get_or_none(MovieModel.id == movie_id)
+        if row is None:
+            return None
         return MovieModelMapper.to_entity(row, movie_id)
 
     def create(self, movie: DomainMovie) -> DomainMovie:
@@ -41,7 +42,6 @@ class PeeweeMovieRepository(MovieRepository):
         row.duration_minutes = movie.duration_minutes
         row.minimum_age = movie.minimum_age
         row.save()
-        # Je zou bool terug kunnen sturen om service te vertellen of ID bestaat -> dan error gooi in service
 
     def delete(self, movie_id: int):
         row: MovieModel = MovieModel.get_by_id(movie_id)

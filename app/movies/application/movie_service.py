@@ -7,7 +7,6 @@ from app.movies.application.movie_dto_mapper import MovieDTOMapper
 
 #ports
 from app.movies.application.movie_repository import MovieRepository
-#from app.database import db
 from app.shared.application.unit_of_work import UnitOfWork
 
 
@@ -49,5 +48,7 @@ class MovieService:
 
     def delete_movie(self, movie_id: int) -> None:
         with self._uow:
-            # check of de ID bestaat
+            movie: DomainMovie | None = self._repository.get_by_id(movie_id)
+            if movie is None:
+                raise NotFoundError(f"Film {movie_id} bestaat niet")
             self._repository.delete(movie_id)
