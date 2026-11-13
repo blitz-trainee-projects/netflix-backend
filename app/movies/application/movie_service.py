@@ -23,7 +23,6 @@ class MovieService:
             movies :list[DomainMovie] = self._repository.list_all()
             return [MovieDTOMapper.to_output(movie) for movie in movies]
             ## Valideren gebeurt nu niet meer, is dat een probleem? ## Service mag geen pydantic kennen
-            ## MovieResponse.model_validate(movie)
 
     def get_movie(self, movie_id: int) -> MovieOutput:
         with db:

@@ -3,7 +3,10 @@ from fastapi import APIRouter
 from app.movies.adapters.inbound.movie_schemas import MovieResponse
 from app.movies.adapters.inbound.movie_schemas import MovieCreate
 from app.movies.adapters.inbound.movie_schemas import MovieUpdate
+from app.movies.application.movie_dtos import MovieInput
+from app.movies.application.movie_dtos import MovieOutput
 
+from app.movies.adapters.inbound.movie_schema_mapper import MovieSchemaMapper
 from app.movies.application.movie_service import MovieService
 
 
@@ -24,16 +27,17 @@ class MovieController:
 
     # Gebruik `def` en geen `async def`. Zie docs/csr-en-oop.md.
     def list_movies(self) -> list[MovieResponse]:
-        return self._service.list_movies()
+        return [MovieSchemaMapper.to_response(movie) for movie in self._service.list_movies()]
 
     def get_movie(self, movie_id: int) -> MovieResponse:
-        return self._service.get_movie(movie_id)
+        return MovieSchemaMapper.to_response(self._service.get_movie(movie_id))
 
     def make_movie(self,movie_details: MovieCreate) -> MovieResponse:
-        ## zet hier schema om in DTO, en geef DTO mee aan de service
-        return self._service.make_movie(movie_details) #maak schema van DTO
+        movie_details = MovieSchemaMapper.to_input(movie_details)
+        return MovieSchemaMapper.to_response(self._service.make_movie(movie_details))
 
     def update_movie(self, movie_details: MovieUpdate, movie_id: int) -> None:
+        movie_details = MovieSchemaMapper.to_input(movie_details)
         self._service.update_movie(movie_details, movie_id)
 
     def delete_movie(self,movie_id: int) -> None:
