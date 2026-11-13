@@ -1,8 +1,5 @@
 from fastapi import APIRouter
 
-#from app.schemas.movie_schema import MovieResponse
-#from app.schemas.moviecreate import MovieCreate
-#from app.schemas.movieupdate import MovieUpdate
 from app.movies.adapters.inbound.movie_schemas import MovieResponse
 from app.movies.adapters.inbound.movie_schemas import MovieCreate
 from app.movies.adapters.inbound.movie_schemas import MovieUpdate
@@ -33,7 +30,7 @@ class MovieController:
         return self._service.get_movie(movie_id)
 
     def make_movie(self,movie_details: MovieCreate) -> MovieResponse:
-        ## zet hier schema om in DTO
+        ## zet hier schema om in DTO, en geef DTO mee aan de service
         return self._service.make_movie(movie_details) #maak schema van DTO
 
     def update_movie(self, movie_details: MovieUpdate, movie_id: int) -> None:

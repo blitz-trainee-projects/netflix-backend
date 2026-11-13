@@ -1,10 +1,5 @@
 from app.shared.domain.errors import NotFoundError
-#from app.movies.adapters.outbound.movie_model import MovieModel
 from app.movies.domain.domain_movie import DomainMovie
-
-#from app.movies.adapters.inbound.movie_schemas import MovieResponse
-#from app.movies.adapters.inbound.movie_schemas import MovieCreate
-#from app.movies.adapters.inbound.movie_schemas import MovieUpdate
 
 from app.movies.application.movie_dtos import MovieInput
 from app.movies.application.movie_dtos import MovieOutput
