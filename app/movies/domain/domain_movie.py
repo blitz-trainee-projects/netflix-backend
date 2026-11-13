@@ -17,7 +17,7 @@ class DomainMovie:
         # Draait direct na het aanmaken. Checkt of aan alle regels wordt voldaan.
         if self.release_year < 1888:
             raise BusinessRuleError("Deze film is te oud.")
-        if self.release_year > (date.today()+1):
+        if self.release_year > (int(date.today().year)+1):
             raise BusinessRuleError("Deze film is te ver in de toekomst om te bekijken.")
         if self.duration_minutes < 0:
             raise BusinessRuleError("Film moet meer dan 0 minuten lang duren.")

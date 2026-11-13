@@ -23,11 +23,11 @@ class PeeweeMovieRepository(MovieRepository):
         movie_id = randint(100000,999999)
         newMovie :MovieModel = MovieModel.create(
             id=movie_id,
-            title=DomainMovie.title,
-            description=DomainMovie.description,
-            release_year=DomainMovie.release_year,
-            duration_minutes=DomainMovie.duration_minutes,
-            minimum_age=DomainMovie.minimum_age
+            title=movie.title,
+            description=movie.description,
+            release_year=movie.release_year,
+            duration_minutes=movie.duration_minutes,
+            minimum_age=movie.minimum_age
         )
         return MovieModelMapper.to_entity(newMovie, movie_id)
 
