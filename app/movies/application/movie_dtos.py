@@ -1,4 +1,4 @@
-## mag geen pydantic of andere library kennen, dus wat kan je importeren om werkend te krijgen?
+## Mag geen pydantic of andere library kennen, dus wat kan je importeren om werkend te krijgen?
 from pydantic import BaseModel
 
 
