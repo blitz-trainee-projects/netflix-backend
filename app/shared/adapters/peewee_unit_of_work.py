@@ -8,4 +8,4 @@ class PeeWeeUnitOfWork(UnitOfWork):
         db.__enter__()
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:
-        db.__exit__(...)
+        db.__exit__(exc_type, exc_value, traceback)
