@@ -4,7 +4,7 @@ from app.movies.domain.domain_movie import DomainMovie
 
 
 class MovieRepository(ABC):
-    """Wat de kern nodig heeft om met films te werken. Kern weet niet hoe dat gebeurt."""
+    """Port voor connectie met een database. Kern weet niet hoe dat gebeurt."""
 
     @abstractmethod
     def list_all(self) -> list[DomainMovie]: ...
