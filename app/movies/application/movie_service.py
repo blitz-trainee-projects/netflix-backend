@@ -22,7 +22,6 @@ class MovieService:
         with db:
             movies :list[DomainMovie] = self._repository.list_all()
             return [MovieDTOMapper.to_output(movie) for movie in movies]
-            ## Valideren gebeurt nu niet meer, is dat een probleem? ## Service mag geen pydantic kennen
 
     def get_movie(self, movie_id: int) -> MovieOutput:
         with db:
@@ -49,7 +48,5 @@ class MovieService:
 
     def delete_movie(self, movie_id: int) -> None:
         with db:
-            movie: DomainMovie | None = self._repository.get_by_id(movie_id)
-            if movie is None:
-                raise NotFoundError(f"Film {movie_id} bestaat niet")
-            self._repository.delete(movie)
+            # check of de ID bestaat
+            self._repository.delete(movie_id)
