@@ -10,9 +10,11 @@
 
 **Branch:** `laag-4-modular-monolith`
 
-**Bronnen:** [Architectuur, deel 2](../architectuur.md) en [import-linter](https://import-linter.readthedocs.io/en/stable/) (de contracttypes `forbidden`, `layers` en `independence`). Bij de stappen staan artikelen en video's die erbij horen, en onderaan staat wat je na de oplevering leest.
+**Vorm:** je doet deze laag **zelfstandig**, met Claude Code. Jij stuurt de agent, en jij bewaakt de grenzen met je contracten.
 
-**Voor je begint:** deze laag bouwt voort op de blauwe sessie over architectuurstijlen. Daar heb je je eerste `.importlinter` gemaakt. Heb je die sessie nog niet gehad, overleg dan eerst met je trainer.
+**Bronnen:** [Architectuur, deel 2](../architectuur.md) en de [documentatie van import-linter](https://import-linter.readthedocs.io/en/stable/). Daarin vind je de contracttypes [`forbidden`](https://import-linter.readthedocs.io/en/stable/contract_types/forbidden/), [`layers`](https://import-linter.readthedocs.io/en/stable/contract_types/layers/) en [`independence`](https://import-linter.readthedocs.io/en/stable/contract_types/independence/). Bij de stappen staan artikelen, video's en docs die erbij horen, en onderaan staat wat je na de oplevering leest.
+
+**Voor je begint:** deze laag bouwt voort op deel 1 van de opdracht *Architectuurstijlen*. Daar heb je je eerste `.importlinter` gemaakt. Heb je dat deel nog niet gedaan, doe het dan eerst.
 
 Een modular monolith is nog steeds **één proces met één database**. Je start hem met `run.py` en je zet hem in één keer naar Azure. Het verschil met een gewone monolith zit binnenin. Elke module heeft een eigen map, en er zijn afspraken over wie wat mag importeren. Een map is pas een module als je de deur kunt bewaken.
 
@@ -22,16 +24,16 @@ Dit is weer een **refactor**: de code verandert, het gedrag niet. Draai na elke 
 
 ## Werken met Claude Code
 
-In deze laag geldt een uitzondering op [Werken met AI](00-introductie.md#werken-met-ai): **Claude Code mag alle code en alle contracten schrijven.** Jij stuurt de agent, reviewt elke wijziging en kunt elke regel uitleggen. In het gesprek met je trainer kan elke regel aan bod komen.
+In deze laag geldt een uitzondering op [Werken met AI](00-introductie.md#werken-met-ai): **Claude Code mag alle code en alle contracten schrijven.** Jij stuurt de agent, reviewt elke wijziging en kunt elke regel uitleggen.
 
 1. Maak de branch `laag-4-modular-monolith`.
-2. Zet in `CLAUDE.md` wat de agent moet weten. Na elke stap moeten `lint-imports` en je Postman-collectie groen zijn, en de agent commit na elke stap.
-3. Start in **plan mode**. Lees het plan, pas het aan, en keur het pas daarna goed.
+2. Zet in `CLAUDE.md` wat de agent moet weten. Na elke stap moeten `lint-imports` en je Postman-collectie groen zijn, en de agent commit na elke stap. Hoe `CLAUDE.md` werkt, lees je in [Claude Code – Memory](https://code.claude.com/docs/en/memory).
+3. Start in **plan mode**. Lees het plan, pas het aan, en keur het pas daarna goed. Hoe plan mode werkt, staat in [Claude Code – Common workflows](https://code.claude.com/docs/en/common-workflows).
 4. Lees na elke stap de diff. Snap je een regel niet, vraag het dan aan de agent voordat je verdergaat.
 5. Doe 4.0 en 4.1 zelf. Vanaf 4.2 mag de agent het werk doen.
 6. Bij 4.4 laat je de agent per punt iets stukmaken. Voorspel eerst zelf wat er gebeurt, en kijk dan of je gelijk had.
 
-Zie [Claude Code – Best practices](https://code.claude.com/docs/en/best-practices).
+Meer tips: [Claude Code – Best practices](https://code.claude.com/docs/en/best-practices).
 
 ---
 
@@ -43,7 +45,7 @@ Zie [Claude Code – Best practices](https://code.claude.com/docs/en/best-practi
    - [CodeOpinion – The Modular Monolith: Scale Without Microservices](https://www.youtube.com/watch?v=bm_sBM4XVm8) (video, 12 min). Logische en fysieke grenzen, en waarom twintig microservices voor vijfhonderd gebruikers een val is.
    - [Kraken – How we organise our very large Python monolith](https://blog.europython.eu/kraken-technologies-how-we-organize-our-very-large-pythonmonolith/) (6 min). Schrijf op hoeveel ontwikkelaars er aan die ene Python-app werken, en hoe ze voorkomen dat modules door elkaar gaan lopen.
    - [David Seddon – Meet Import Linter](https://seddonym.me/2019/05/20/meet-import-linter/) (4 min). Geschreven door de maker van de tool: waarom hij bestaat.
-2. Open je `.importlinter` uit de sessie en draai `lint-imports` in de terminal van PyCharm, vanuit de root van de repo.
+2. Open je `.importlinter` uit deel 1 en draai `lint-imports` in de terminal van PyCharm, vanuit de root van de repo. Hoe dat werkt, staat in [import-linter – Run](https://import-linter.readthedocs.io/en/stable/get_started/run/).
 3. Probeer een contract te schrijven dat zegt: "niets buiten abonnementen mag de binnenkant van abonnementen importeren". Lukt dat niet, schrijf dan op waarom niet.
 
 ### Klaar als
@@ -58,10 +60,10 @@ Zie [Claude Code – Best practices](https://code.claude.com/docs/en/best-practi
 
 ### Opdracht
 
-In de sessie draaide je `lint-imports` één keer. Nu leg je de check vast in de repo, zodat iedereen die de repo clonet hem ook kan draaien.
+In deel 1 draaide je `lint-imports` één keer. Nu leg je de check vast in de repo, zodat iedereen die de repo clonet hem ook kan draaien.
 
-1. Zet `import-linter` in je requirements. Kies: zet je hem in `requirements.txt`, of maak je een apart `requirements-dev.txt`? Er is meer dan één goed antwoord, maar je moet je keuze kunnen uitleggen.
-2. Zorg dat `.importlinter` in de root van de repo staat en deze drie contracten heeft:
+1. Zet `import-linter` in je requirements ([Install](https://import-linter.readthedocs.io/en/stable/get_started/install/)). Kies: zet je hem in `requirements.txt`, of maak je een apart `requirements-dev.txt`? Er is meer dan één goed antwoord, maar je moet je keuze kunnen uitleggen.
+2. Zorg dat `.importlinter` in de root van de repo staat ([Configure](https://import-linter.readthedocs.io/en/stable/get_started/configure/)) en deze drie contracten heeft:
 
 | Contract | Type | Wat het bewaakt |
 |---|---|---|
@@ -119,7 +121,7 @@ Er zijn vier dingen die bij films niet voorkwamen:
 | De kern kent geen frameworks | `forbidden` | `domain` en `application` van beide modules importeren geen `fastapi`, `pydantic` of `peewee` |
 | Shared kent geen modules | `forbidden` | `app.shared` importeert niets uit `app.movies` of `app.plans` |
 
-Tip voor het tweede contract: zoek in de documentatie van import-linter naar `containers`. Dan schrijf je de lagen één keer op, voor alle modules.
+Tip voor het tweede contract: zoek op de pagina over [`layers`](https://import-linter.readthedocs.io/en/stable/contract_types/layers/) naar `containers`. Dan schrijf je de lagen één keer op, voor alle modules.
 
 3. Draai `lint-imports`. Is er een contract rood, lees dan de keten die de tool laat zien. Los het op in je code, niet in het contract.
 4. Leg je `.importlinter` naast het blok `[tool.importlinter]` in de [`pyproject.toml` van HomeFlix](https://github.com/lucaschf/homeflix/blob/main/pyproject.toml). Zij gebruiken dezelfde contracttypes, maar dan voor elf modules. Kijk vooral naar `ignore_imports`: hoe gaan zij om met een import die eigenlijk niet mag, maar die ze nog niet hebben opgelost? Lees daarna [David Seddon – Six lines of code to prevent Python spaghetti](https://seddonym.me/2025/11/12/six-lines-of-code/) (5 min). Waarom zou zo'n lijst met uitzonderingen alleen korter mogen worden?
@@ -170,7 +172,7 @@ Doe dit één voor één en herstel het daarna.
 - [ ] Bij stap 2 heb je voor de overstap naar HTTP alleen een adapter en `main.py` aangepast.
 - [ ] Je hebt een notitie van vijf regels: wat je moest bouwen, wat je kwijtraakte, en wanneer je dit wél zou doen.
 
-**Bronnen:** [microservices.io – Database per service](https://microservices.io/patterns/data/database-per-service.html) (5 min), [Requests – Timeouts](https://requests.readthedocs.io/en/latest/user/advanced/#timeouts).
+**Bronnen:** [microservices.io – Database per service](https://microservices.io/patterns/data/database-per-service.html) (5 min), [Requests – Timeouts](https://requests.readthedocs.io/en/latest/user/advanced/#timeouts), [Peewee – Database](https://docs.peewee-orm.com/en/latest/peewee/database.html) (voor de SQLite-database van abonnementen), [FastAPI – Bigger Applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/) (routers over apps verdelen).
 
 ---
 
@@ -183,7 +185,7 @@ Doe dit één voor één en herstel het daarna.
 1. Installeer Azure Functions Core Tools en maak lokaal een Python-functie. Azure Functions ondersteunt Python 3.13.
 2. Zet `scripts/films_laden.py` uit netflix-ai om naar een functie met een HTTP-trigger. De functie laadt de films via je API.
 3. Start de functie met `func start`. Meet hoe lang de eerste aanroep duurt, en hoe lang de tweede. Wat is een cold start?
-4. Wil je de functie echt naar Azure zetten? Overleg dan eerst met je trainer, vanwege de kosten.
+4. Zet de functie niet zelf naar Azure. Dat kost geld, dus daarvoor vraag je eerst toestemming aan Rens.
 
 ### Klaar als
 
@@ -198,7 +200,7 @@ Doe dit één voor één en herstel het daarna.
 
 - **Pull request** met de verhuizing van abonnementen, de contracten, de aangepaste README en je `CLAUDE.md`.
 - **Bonus**, als je die gedaan hebt: de branches `bonus-microservice` en/of `bonus-serverless` (niet mergen), met je notitie.
-- **Gesprek met je trainer.** Er is van buiten weer niets veranderd, dus je loopt samen door de code die Claude Code schreef. Elke regel kan aan bod komen. Je kunt vragen verwachten zoals:
+- **Antwoorden in je pull request.** Van buiten is er weer niets veranderd. Laat daarom in de beschrijving van je pull request zien dat je de code van Claude Code begrijpt. Beantwoord deze vragen in je eigen woorden:
   - "Is dit een monolith of zijn dit microservices? Hoe weet je dat?"
   - "Teken je app. Waar zit de grens die `lint-imports` bewaakt, en waar zou een procesgrens komen?"
   - "Welke fout vangt `lint-imports` niet? Denk aan de database die films en abonnementen delen."
@@ -212,7 +214,7 @@ Doe dit één voor één en herstel het daarna.
 
 ## Na de oplevering
 
-Kijk of lees deze bronnen pas na het gesprek met je trainer. Ze geven de antwoorden op vragen die je eerst zelf moet bedenken.
+Kijk of lees deze bronnen pas als je de vragen bij de oplevering zelf hebt beantwoord. Ze geven de antwoorden op vragen die je eerst zelf moet bedenken. Vergelijk ze daarna met je eigen antwoorden.
 
 | Bron | Waarover | Tijd |
 |---|---|---|
