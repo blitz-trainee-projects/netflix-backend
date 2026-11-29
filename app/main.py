@@ -5,27 +5,34 @@ from fastapi.responses import JSONResponse
 
 from app.controllers.plan_controller import PlanController
 from app.database import db
-from app.exceptions import NotFoundError
+from app.shared.adapters import peewee_unit_of_work
+from app.shared.domain.errors import NotFoundError
+from app.shared.domain.errors import BusinessRuleError #nieuw in hexa
 from app.models.subscription_plan import SubscriptionPlan
 from app.repositories.plan_repository import PlanRepository
 from app.services.plan_service import PlanService
 
 #nieuwe imports van laag 2 en hoger
-from app.models.movie import Movie
-from app.repositories.movie_repository import MovieRepository
-from app.services.movie_service import MovieService
-from app.controllers.movie_controller import MovieController
+from app.movies.adapters.outbound.movie_model import MovieModel
+from app.movies.application.movie_service import MovieService
+from app.movies.adapters.inbound.movie_controller import MovieController
+
+from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
+from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
-TABLES = [SubscriptionPlan,Movie]
+TABLES = [SubscriptionPlan,MovieModel]
 
 # Hier worden alle objecten gemaakt en aan elkaar gekoppeld (dependency injection).
 plan_repository = PlanRepository()
 plan_service = PlanService(plan_repository)
 plan_controller = PlanController(plan_service)
 
-movie_repository = MovieRepository()
-movie_service = MovieService(movie_repository)
+#adapters
+peewee_movie_repository = PeeweeMovieRepository()
+peewee_unit_of_work = PeeWeeUnitOfWork()
+
+movie_service = MovieService(peewee_movie_repository, peewee_unit_of_work) #geeft adapters mee
 movie_controller = MovieController(movie_service)
 
 
@@ -45,3 +52,7 @@ app.include_router(movie_controller.router)
 @app.exception_handler(NotFoundError)
 def handle_not_found(request: Request, error: NotFoundError) -> JSONResponse:
     return JSONResponse(status_code=404, content={"detail": str(error)})
+
+@app.exception_handler(NotFoundError) #not sure how implementation works -> check
+def rule_broken(request: Request, error: BusinessRuleError) -> JSONResponse:
+    return JSONResponse(status_code=422, content={"detail": str(error)})

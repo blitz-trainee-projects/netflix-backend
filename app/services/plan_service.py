@@ -1,9 +1,7 @@
 from decimal import Decimal
 
-from dns.name import empty
-
 from app.database import db
-from app.exceptions import NotFoundError
+from app.shared.domain.errors import NotFoundError
 from app.repositories.plan_repository import PlanRepository
 from app.schemas.plan_schema import PlanResponse
 
