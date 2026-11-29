@@ -10,7 +10,7 @@
 
 **Branch:** `laag-4-modular-monolith`
 
-**Bronnen:** [Architectuur, deel 2](../architectuur.md), [import-linter](https://import-linter.readthedocs.io/en/stable/) (de contracttypes `forbidden`, `layers` en `independence`), en [Kraken: How we organise our very large Python monolith](https://blog.europython.eu/kraken-technologies-how-we-organize-our-very-large-pythonmonolith/) (6 min).
+**Bronnen:** [Architectuur, deel 2](../architectuur.md) en [import-linter](https://import-linter.readthedocs.io/en/stable/) (de contracttypes `forbidden`, `layers` en `independence`). Bij de stappen staan artikelen en video's die erbij horen, en onderaan staat wat je na de oplevering leest.
 
 **Voor je begint:** deze laag bouwt voort op de blauwe sessie over architectuurstijlen. Daar heb je je eerste `.importlinter` gemaakt. Heb je die sessie nog niet gehad, overleg dan eerst met je trainer.
 
@@ -24,7 +24,10 @@ Dit is weer een **refactor**: de code verandert, het gedrag niet. Draai na elke 
 
 ### Opdracht
 
-1. Lees het artikel van Kraken. Schrijf op hoeveel ontwikkelaars er aan die ene Python-app werken, en hoe ze voorkomen dat modules door elkaar gaan lopen.
+1. Kijk en lees:
+   - [CodeOpinion – The Modular Monolith: Scale Without Microservices](https://www.youtube.com/watch?v=bm_sBM4XVm8) (video, 12 min). Logische en fysieke grenzen, en waarom twintig microservices voor vijfhonderd gebruikers een val is.
+   - [Kraken – How we organise our very large Python monolith](https://blog.europython.eu/kraken-technologies-how-we-organize-our-very-large-pythonmonolith/) (6 min). Schrijf op hoeveel ontwikkelaars er aan die ene Python-app werken, en hoe ze voorkomen dat modules door elkaar gaan lopen.
+   - [David Seddon – Meet Import Linter](https://seddonym.me/2019/05/20/meet-import-linter/) (4 min). Geschreven door de maker van de tool: waarom hij bestaat.
 2. Open je `.importlinter` uit de sessie en draai `lint-imports` in de terminal van PyCharm, vanuit de root van de repo.
 3. Probeer een contract te schrijven dat zegt: "niets buiten abonnementen mag de binnenkant van abonnementen importeren". Lukt dat niet, schrijf dan op waarom niet.
 
@@ -69,6 +72,8 @@ Zet nu de abonnementen om naar `app/plans/`, met dezelfde opbouw als films. Dus 
 
 > **Let op.** Zet bij **Refactor** → **Move** en **Rename** het vinkje **Search for text occurrences** weer uit.
 
+**Ter inspiratie:** [HomeFlix](https://github.com/lucaschf/homeflix) is een zelfgehoste "Netflix" in FastAPI, opgebouwd als modular monolith. Bekijk de mappen in `src/modules/`: elke module heeft daar `domain`, `application`, `infrastructure` en `presentation`. Wat komt overeen met jouw `app/movies/`, en wat noemen zij anders? Netflix zelf schreef over dezelfde opbouw in [Ready for changes with Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) (Netflix Tech Blog, 9 min).
+
 Er zijn vier dingen die bij films niet voorkwamen:
 
 - **De entity heeft regels die nu nergens staan.** In [§3.1 van het MVP](../netflix-mvp.md) staat dat `monthly_price` 0 of hoger is en `max_profiles` 1 of hoger. Op dit moment controleert geen enkel bestand dat. Die regels komen in de entity. En `name` moet uniek zijn: hoort die regel in de entity, of ergens anders?
@@ -102,6 +107,8 @@ Er zijn vier dingen die bij films niet voorkwamen:
 Tip voor het tweede contract: zoek in de documentatie van import-linter naar `containers`. Dan schrijf je de lagen één keer op, voor alle modules.
 
 3. Draai `lint-imports`. Is er een contract rood, lees dan de keten die de tool laat zien. Los het op in je code, niet in het contract.
+4. Leg je `.importlinter` naast het blok `[tool.importlinter]` in de [`pyproject.toml` van HomeFlix](https://github.com/lucaschf/homeflix/blob/main/pyproject.toml). Zij gebruiken dezelfde contracttypes, maar dan voor elf modules. Kijk vooral naar `ignore_imports`: hoe gaan zij om met een import die eigenlijk niet mag, maar die ze nog niet hebben opgelost? Lees daarna [David Seddon – Six lines of code to prevent Python spaghetti](https://seddonym.me/2025/11/12/six-lines-of-code/) (5 min). Waarom zou zo'n lijst met uitzonderingen alleen korter mogen worden?
+5. Kijk [CodeOpinion – You're Building Modular Monoliths All Wrong](https://www.youtube.com/watch?v=I4dC_lqS_I8) (video, 10 min). Een groene `lint-imports` betekent nog niet dat je modules goed gekozen zijn. Welk punt uit de video geldt ook voor jouw films en abonnementen?
 
 ### Klaar als
 
@@ -140,6 +147,24 @@ Doe dit één voor één en herstel het daarna.
   - "We willen abonnementen als aparte service. Wat moet je bouwen, en wat raak je kwijt?"
   - "Waarom staat `main.py` in geen enkel contract?"
   - "Wat is je antwoord op de denkvraag uit 4.4?"
+
+---
+
+## Na de oplevering
+
+Kijk of lees deze bronnen pas na het gesprek met je trainer. Ze geven de antwoorden op vragen die je eerst zelf moet bedenken.
+
+| Bron | Waarover | Tijd |
+|---|---|---|
+| [CodeOpinion – Stop Joining Tables In Your "Modular" Monolith](https://www.youtube.com/watch?v=XrmqMsd-FCY) (video) | Een fout die `lint-imports` niet vangt: een SQL-join over twee modules heen | 10 min |
+| [David Seddon – Three Techniques for Inverting Control, in Python](https://seddonym.me/2019/08/03/ioc-techniques/) | Hoe één module een andere kan gebruiken zonder hem te importeren. Vergelijk met je antwoord op de denkvraag uit 4.4. | 8 min |
+| [HomeFlix – ADR's](https://github.com/lucaschf/homeflix/tree/main/docs/adr) | ADR-009 laat zien hoe hun modules elkaar via een port lezen. De ADR's zijn in het Portugees, laat ze vertalen. | 10 min |
+| [Chris Richardson – How modular can your monolith go? Deel 6: transactional commands](https://microservices.io/post/architecture/2023/11/13/how-modular-can-your-monolith-go-part-6-transactional-commands.html) | Eén transactie over twee modules: mag dat? Vergelijk met wat je in 4.4 in DBeaver zag. | 8 min |
+| [Milan Jovanović – Modular Monolith Communication Patterns](https://www.milanjovanovic.tech/blog/modular-monolith-communication-patterns) | Modules die elkaar direct aanroepen, of berichten sturen. De voorbeelden zijn in C#. | 5 min |
+| [Eileen Uchitelle – The Myth of the Modular Monolith](https://www.youtube.com/watch?v=olxoNDBp6Rg) (video, Rails World 2024) | Shopify zes jaar na het opdelen in modules: waarom een tool alleen niet genoeg is | 45 min |
+| [Info Support – Is monolithische software terug van weggeweest?](https://www.infosupport.com/resources/is-monolithische-software-terug-van-weggeweest/) | Nederlandstalig overzicht van de modular monolith | 5 min |
+
+Op weg naar system design 2 (events en queues): [Kate Steele – Modular Monolith in Python: Boundaries in CI with import-linter, Events via an Outbox](https://dev.to/kate_steeleeee/modular-monolith-in-python-boundaries-in-ci-with-import-linter-events-via-an-outbox-3ek1) (25 min, gevorderd). Dezelfde contracten als in deze laag, plus wat er verandert als modules via events met elkaar praten.
 
 ---
 
