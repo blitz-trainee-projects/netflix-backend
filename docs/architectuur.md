@@ -51,7 +51,7 @@ Daarnaast zijn er twee soorten datacontainers:
 
 | Soort | Map | Waarvoor | Voorbeeld |
 |---|---|---|---|
-| **Model** (Peewee) | `app/models/` | Beschrijft een tabel | `DomainMovie` |
+| **Model** (Peewee) | `app/models/` | Beschrijft een tabel | `Movie` |
 | **Schema** (Pydantic) | `app/schemas/` | Beschrijft wat er in en uit de API gaat, en valideert dat | `MovieCreate`, `MovieResponse` |
 
 Ze lijken op elkaar, maar hebben een ander doel. Een tabel kan velden hebben die je niet naar buiten wilt sturen, en een request bevat bijvoorbeeld nog geen `id`.
@@ -120,8 +120,8 @@ app.include_router(plan_controller.router)
 CSR is een goed begin: HTTP, regels en queries staan elk op hun eigen plek. Maar kijk eens naar de imports bovenin `MovieService`:
 
 ```python
-from app.database import db  # Peewee
-from app.movies.adapters.outbound.movie_model import Movie  # Peewee
+from app.database import db                       # Peewee
+from app.models.movie import Movie                # Peewee
 from app.schemas.movie_schema import MovieResponse  # Pydantic
 ```
 
@@ -184,6 +184,12 @@ Eén regel maakt het hele patroon: **alle imports wijzen naar binnen.**
 | `adapters/` | `application/`, `domain/`, en alles wat de adapter nodig heeft | — |
 | `main.py` | Alles. Hier wordt alles aan elkaar gekoppeld. | — |
 
+Zo zien de imports van de films-feature eruit aan het eind van laag 3. Elke pijl betekent *dit bestand importeert dat bestand*. Elke pijl die de rand van de kern kruist, wijst naar binnen. Niet getekend: `main.py` importeert alles, iedereen in de kern mag `errors.py` gebruiken, en imports die alleen voor type hints nodig zijn. De groene blokken zijn de mappers.
+
+<img src="assets/laag-3-hexagon.svg" alt="De films-feature na laag 3: links de controller, de schema-mapper en de schema's, in het midden de kern met MovieService, de DTO-mapper, de DTO's, de ports MovieRepository en UnitOfWork en de entity Movie, rechts de Peewee-adapters, de model-mapper en database.py. Alle pijlen over de rand van de kern wijzen naar binnen." width="100%">
+
+Maak jouw eigen versie van dit plaatje voor je code zoals die nu is. Elke pijl die bij jou naar buiten wijst, moet nog weg.
+
 Je controleert dit zonder terminal: druk in PyCharm op `Ctrl+Shift+F`, zoek op `peewee` en kies bij **Directory** de map `app/movies/domain`. Er mag niets gevonden worden. Herhaal dat voor `fastapi`, `pydantic` en `app.database`, en daarna voor de map `application`.
 
 ### Dependency inversion
@@ -225,7 +231,7 @@ class BookRepository(ABC):
 class PeeweeBookRepository(BookRepository):
     def get_by_id(self, book_id: int) -> Book | None:
         row = BookModel.get_or_none(BookModel.id == book_id)
-        return None if row is None else self._to_domain(row)
+        return None if row is None else BookModelMapper.to_entity(row)
     ...
 ```
 
@@ -298,20 +304,18 @@ Je hebt nu vier classes die op elkaar lijken. Elk heeft een eigen plek en een ei
 
 Een **DTO** (Data Transfer Object) is een simpele dataclass zonder gedrag. De service krijgt een input-DTO binnen en geeft een output-DTO terug. Daardoor hoeft de controller de entity niet te kennen, en kun je de entity veranderen zonder dat de API verandert.
 
-Elke adapter vertaalt op zijn eigen grens:
+Tussen die vier zitten drie grenzen. Op elke grens vertaalt een **mapper** de data, heen en terug:
 
 ```
-Postman ─JSON─► Schema ──controller──► input-DTO ──service──► Entity ──repository──► Model ─► database
-Postman ◄─JSON─ Schema ◄─controller── output-DTO ◄─service── Entity ◄─repository── Model ◄─ database
+Postman ─JSON─► Schema ──SchemaMapper──► input-DTO ──DtoMapper──► Entity ──ModelMapper──► Model ─► database
+Postman ◄─JSON─ Schema ◄─SchemaMapper── output-DTO ◄─DtoMapper── Entity ◄─ModelMapper── Model ◄─ database
 ```
-
-| Wie | Vertaalt |
-|---|---|
-| Controller | Schema ↔ DTO |
-| Service | DTO ↔ entity |
-| Repository | Entity ↔ Peewee-model |
 
 Dat is meer code dan eerst. Daar staat tegenover dat elke laag maar één vorm van de data kent.
+
+### Mappers
+
+Op elke grens vertaalt een eigen mapper-class, heen en terug. Waar die mappers staan en hoe ze eruitzien, lees je in [laag 3, Mappers](opdrachten/laag-3-hexagonal.md#mappers).
 
 ### Unit of Work
 
@@ -370,13 +374,16 @@ app/
 │   ├── application/
 │   │   ├── movie_repository.py   ← port: MovieRepository
 │   │   ├── movie_dtos.py         ← MovieInput, MovieOutput
+│   │   ├── movie_dto_mapper.py   ← MovieDtoMapper: DTO ↔ entity
 │   │   └── movie_service.py
 │   └── adapters/
 │       ├── inbound/
 │       │   ├── movie_controller.py
-│       │   └── movie_schemas.py  ← Pydantic
+│       │   ├── movie_schemas.py  ← Pydantic
+│       │   └── movie_schema_mapper.py  ← MovieSchemaMapper: schema ↔ DTO
 │       └── outbound/
-│           ├── movie_model.py    ← Peewee
+│           ├── movie_model.py    ← Peewee: MovieModel
+│           ├── movie_model_mapper.py   ← MovieModelMapper: entity ↔ MovieModel
 │           └── peewee_movie_repository.py
 └── plans/
     └── …                         ← dezelfde opbouw
@@ -389,10 +396,11 @@ Elke map met Python-code krijgt een leeg bestand `__init__.py`, net als nu.
 | Plek | Doet | Doet niet |
 |---|---|---|
 | **Entity** (`domain/`) | De regels die altijd gelden, en gedrag van het ding zelf | Opslaan, HTTP, JSON |
-| **Service** (`application/`) | Een use case uitvoeren: transactie openen, repository aanroepen, entity laten werken, DTO teruggeven | Queries, HTTP, Pydantic, Peewee |
+| **Service** (`application/`) | Een use case uitvoeren: transactie openen, repository aanroepen, entity laten werken, DTO teruggeven via de `DtoMapper` | Queries, HTTP, Pydantic, Peewee |
 | **Port** (`application/`) | Vastleggen wat de kern van buiten nodig heeft | Zelf iets doen. Een port is alleen een afspraak. |
-| **Controller** (`adapters/inbound/`) | Routes, schema ↔ DTO, statuscodes | Regels controleren |
-| **Repository-adapter** (`adapters/outbound/`) | Queries, entity ↔ model | Regels controleren, transacties openen |
+| **Mapper** (alle drie de ringen) | Velden overzetten tussen twee datacontainers | Regels controleren, queries, statuscodes |
+| **Controller** (`adapters/inbound/`) | Routes, statuscodes, de `SchemaMapper` aanroepen | Regels controleren |
+| **Repository-adapter** (`adapters/outbound/`) | Queries, de `ModelMapper` aanroepen | Regels controleren, transacties openen |
 
 **De vuistregel, opnieuw.** Vraag je af wat er verandert:
 
@@ -418,6 +426,7 @@ Je leert het hier op een kleine app, zodat je het patroon herkent als je het in 
 
 - **Elke controller, service en repository is een class.** Losse functies met logica horen hier niet thuis.
 - **Dependencies komen binnen via de constructor.** Een service maakt zijn repository niet zelf aan, maar krijgt die mee. Dat heet *dependency injection*. In `main.py` worden alle objecten gemaakt en aan elkaar gekoppeld.
+- **Mappers zijn de uitzondering.** Ze hebben alleen `@staticmethod`s, geen toestand en geen port. Je roept ze direct aan op de class, zonder ze mee te geven. Zie [laag 3, Mappers](opdrachten/laag-3-hexagonal.md#mappers).
 - **Vanaf laag 3 hangt de kern af van abstracties.** De service krijgt een port binnen, geen concrete Peewee-class. Dat heet *dependency inversion*.
 - **Eén verantwoordelijkheid per class.** `MovieService` gaat over films. Heeft die iets anders nodig, dan krijgt die een tweede port mee.
 - **Fouten zijn eigen classes.** `NotFoundError` en `BusinessRuleError` erven van `AppError`. De kern gooit ze, en `main.py` vertaalt ze naar een statuscode. Daardoor hoeft de kern niets van HTTP te weten.
@@ -430,7 +439,7 @@ Peewee is synchroon en bewaart zijn verbinding per thread. FastAPI verdeelt werk
 1. **Gebruik `def`, nooit `async def`.** FastAPI voert een `def`-functie uit in een aparte thread, zodat Peewee veilig werkt.
 2. **Open de verbinding in de service.** In CSR doe je dat met `with db:`, vanaf laag 3 met `with self._uow:`. Dat opent de verbinding, start een transactie en sluit alles weer af. Gaat er iets mis, dan wordt alles teruggedraaid. Doe dit niet met een `yield`-dependency: het begin en einde daarvan kunnen op verschillende threads terechtkomen.
 3. **Repositories geven lijsten terug, geen losse queries.** Schrijf `list(Movie.select())`. Een query voert Peewee pas uit als je erdoorheen loopt, en dan moet de verbinding nog open zijn.
-4. **Peewee-modellen gaan niet verder dan nodig.** In CSR zet de service ze binnen het `with db:`-blok om naar een schema. Vanaf laag 3 zet de repository-adapter ze meteen om naar een entity. Relaties haalt Peewee namelijk pas op als je ze gebruikt, en na het blok is de verbinding al dicht.
+4. **Peewee-modellen gaan niet verder dan nodig.** In CSR zet de service ze binnen het `with db:`-blok om naar een schema. Vanaf laag 3 zet de repository-adapter ze meteen om naar een entity, met de `ModelMapper`. Relaties haalt Peewee namelijk pas op als je ze gebruikt, en na het blok is de verbinding al dicht.
 
 ## Naamgeving
 
@@ -444,6 +453,8 @@ Peewee is synchroon en bewaart zijn verbinding per thread. FastAPI verdeelt werk
 | URL's | Meervoud en kleine letters: `/movies`, `/movies/{id}` |
 | Schema's | `MovieCreate`, `MovieUpdate`, `MovieResponse` |
 | DTO's | `MovieInput`, `MovieOutput` |
+| Peewee-modellen | `MovieModel`, zodat de naam niet botst met de entity `Movie` |
+| Mappers | `MovieSchemaMapper`, `MovieDtoMapper`, `MovieModelMapper`, met methodes `to_<wat eruit komt>` |
 | Namen in code en commits | Engels |
 | Foutmeldingen en commentaar | Nederlands |
 
