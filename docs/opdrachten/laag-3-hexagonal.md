@@ -53,7 +53,7 @@ Verhuis een bestand met **Refactor** → **Move** (`F6`) en hernoem met **Refact
 
 > **Let op.** Zet in het venster van **Move** en **Rename** het vinkje **Search for text occurrences** uit. Staat het aan, dan past PyCharm ook bestandsnamen aan in gewone tekst, zoals deze opdrachten. Controleer voor je commit in het venster **Commit** of je alleen bestanden in `app/` hebt gewijzigd.
 
-Plans laat je voorlopig staan waar ze staan. Die doe je in stap 3.6.
+Plans laat je staan waar ze staan. Die verhuis je in [laag 4](laag-4-modular-monolith.md).
 
 ### Klaar als
 
@@ -93,7 +93,7 @@ Gebruik de entity in deze stap nog nergens. Dat komt in 3.3.
 
 ## Mappers
 
-*Achtergrond bij 3.3, 3.4 en 3.6. Hier hoef je nog niets te bouwen.*
+*Achtergrond bij 3.3 en 3.4, en later bij abonnementen in laag 4. Hier hoef je nog niets te bouwen.*
 
 Een mapper is een class die maar één ding doet: velden overzetten van de ene datacontainer naar de andere. Per feature heb je er drie, één per grens. Elke mapper werkt **beide kanten op**.
 
@@ -115,7 +115,7 @@ Voor films worden dat deze drie bestanden. Je maakt ze in de stap die erbij staa
 | `MovieDtoMapper` | `app/movies/application/movie_dto_mapper.py` | 3.4 |
 | `MovieSchemaMapper` | `app/movies/adapters/inbound/movie_schema_mapper.py` | 3.4 |
 
-Bij abonnementen in 3.6 doe je hetzelfde, in `app/plans/`.
+Bij abonnementen in [laag 4](laag-4-modular-monolith.md) doe je hetzelfde, in `app/plans/`.
 
 **Zo ziet een mapper eruit.** Het voorbeeld gaat weer over de bibliotheek uit [Architectuur](../architectuur.md), niet over films. Je eigen mappers schrijf je zelf.
 
@@ -265,35 +265,13 @@ Het laatste stukje Peewee in je service is `with db:`.
 
 ### Klaar als
 
-- [ ] De import-check uit [Architectuur](../architectuur.md) vindt niets: in `app/movies/domain` en `app/movies/application` staat geen `peewee`, `fastapi`, `pydantic` of `app.database`.
+- [ ] Zoek met **Find in Files** (`Ctrl+Shift+F`) in `app/movies/domain` en `app/movies/application`: daar staat geen `peewee`, `fastapi`, `pydantic` of `app.database`. In laag 4 laat je een tool dit voor je controleren.
 - [ ] Alle Postman-tests zijn groen.
 - [ ] Je kunt uitleggen wat `__enter__` en `__exit__` doen, en wanneer Python ze aanroept.
 
 ---
 
-## 3.6 Abonnementen, zelfstandig
-
-### Opdracht
-
-Zet nu de abonnementen om naar `app/plans/`, met dezelfde opbouw als films, dus ook met drie mappers: `PlanSchemaMapper`, `PlanDtoMapper` en `PlanModelMapper`. Dit keer zonder stappenplan: alles wat je nodig hebt, heb je bij films al gedaan.
-
-Let op twee dingen die bij films niet voorkwamen:
-
-- `seed_default_plans` maakt bij het starten drie abonnementen aan. Waar hoort die code nu?
-- `get_cheapest_plan` bevat echte logica. Hoort die in de service, in de entity of in de repository? Er is meer dan één goed antwoord.
-
-Als alles verhuisd is, zijn de oude mappen `controllers`, `services`, `repositories`, `models` en `schemas` leeg. Gooi ze weg.
-
-### Klaar als
-
-- [ ] De import-check vindt ook niets in `app/plans/domain` en `app/plans/application`.
-- [ ] De oude mappen zijn weg.
-- [ ] Alle Postman-tests zijn groen, ook `GET /plans/cheapest`.
-- [ ] Je kunt je keuze voor `get_cheapest_plan` uitleggen.
-
----
-
-## 3.7 Maak het stuk
+## 3.6 Maak het stuk
 
 ### Opdracht
 
@@ -311,7 +289,7 @@ Doe dit één voor één en herstel het daarna.
 
 ## Oplevering laag 3
 
-- **Pull request** met de hele refactor, voor films en abonnementen.
+- **Pull request** met de hele refactor van films. Abonnementen volgen in laag 4.
 - **Gesprek met je trainer.** Geen demo in Postman dit keer, want er is van buiten niets veranderd. Je loopt samen door je code en beantwoordt vragen zoals:
   - “Teken het hexagon van deze app. Waar zit elke class?”
   - “Loop met me mee door `POST /movies`. Op welke plekken wordt de data vertaald, en naar wat?”
@@ -324,4 +302,4 @@ Doe dit één voor één en herstel het daarna.
 
 ---
 
-[← Laag 2 – Films](laag-2-films.md) · [Terug naar de introductie](00-introductie.md)
+[← Laag 2 – Films](laag-2-films.md) · [Laag 4 – Modular monolith →](laag-4-modular-monolith.md)

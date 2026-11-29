@@ -29,7 +29,7 @@ Het doel is niet om Netflix na te bouwen. Het doel is dat je leert hoe een echte
 Je bouwt de applicatie **laag voor laag**. Elke laag levert een werkende applicatie op en bouwt voort op de vorige. Er zit geen planning in dagen aan vast: je gaat in je eigen tempo door en je trainer bepaalt samen met jou waar je stopt.
 
 - **Basis (laag 0 tot en met 2):** dit doet iedereen. Hierna heb je een complete CRUD-API op een clouddatabase.
-- **Uitbreiding (laag 3):** je bouwt je werkende app om naar hexagonal architecture. Van buiten verandert er niets, van binnen alles.
+- **Uitbreiding (laag 3 en 4):** je bouwt je werkende app om naar hexagonal architecture, en daarna naar een modular monolith met bewaakte grenzen tussen modules. Van buiten verandert er niets, van binnen alles.
 
 **Per laag doe je dit:**
 
@@ -55,6 +55,7 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 | 1 | [Postman en het skelet](laag-1-postman-en-skelet.md) | HTTP, Postman, de CSR-lagen volgen | Basis |
 | 2 | [Films](laag-2-films.md) | Eerste volledige CRUD, validatie, foutafhandeling | Basis |
 | 3 | [Hexagonal architecture](laag-3-hexagonal.md) | Ports & adapters, dependency inversion, entities, DTO's, Unit of Work | Uitbreiding |
+| 4 | [Modular monolith](laag-4-modular-monolith.md) | Abonnementen als module, grenzen afdwingen met import-linter | Uitbreiding |
 
 ## Uitgangspunten
 

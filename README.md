@@ -21,6 +21,7 @@ Elke laag levert een werkende applicatie op. Je werkt ze op volgorde af en stopt
 | 1 | [Postman en het skelet](docs/opdrachten/laag-1-postman-en-skelet.md) | Basis |
 | 2 | [Films](docs/opdrachten/laag-2-films.md) | Basis |
 | 3 | [Hexagonal architecture](docs/opdrachten/laag-3-hexagonal.md) | Uitbreiding |
+| 4 | [Modular monolith](docs/opdrachten/laag-4-modular-monolith.md) | Uitbreiding |
 
 ## Handleidingen
 
