@@ -47,6 +47,8 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 2. **Zet AI-codesuggesties uit** in je editor.
 3. **Commit niets wat je niet kunt uitleggen.** In de demo kan elke regel ter sprake komen.
 
+**Uitzondering: laag 4.** Daar werk je met Claude Code, en mag de agent de code schrijven. Regel 3 geldt dan nog steeds. Zie [laag 4](laag-4-modular-monolith.md#werken-met-claude-code).
+
 ## Overzicht
 
 | Laag | Onderwerp | Wat er nieuw is | Soort |

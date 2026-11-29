@@ -20,6 +20,21 @@ Dit is weer een **refactor**: de code verandert, het gedrag niet. Draai na elke 
 
 ---
 
+## Werken met Claude Code
+
+In deze laag geldt een uitzondering op [Werken met AI](00-introductie.md#werken-met-ai): **Claude Code mag alle code en alle contracten schrijven.** Jij stuurt de agent, reviewt elke wijziging en kunt elke regel uitleggen. In het gesprek met je trainer kan elke regel aan bod komen.
+
+1. Maak de branch `laag-4-modular-monolith`.
+2. Zet in `CLAUDE.md` wat de agent moet weten. Na elke stap moeten `lint-imports` en je Postman-collectie groen zijn, en de agent commit na elke stap.
+3. Start in **plan mode**. Lees het plan, pas het aan, en keur het pas daarna goed.
+4. Lees na elke stap de diff. Snap je een regel niet, vraag het dan aan de agent voordat je verdergaat.
+5. Doe 4.0 en 4.1 zelf. Vanaf 4.2 mag de agent het werk doen.
+6. Bij 4.4 laat je de agent per punt iets stukmaken. Voorspel eerst zelf wat er gebeurt, en kijk dan of je gelijk had.
+
+Zie [Claude Code – Best practices](https://code.claude.com/docs/en/best-practices).
+
+---
+
 ## 4.0 Voorbereiding
 
 ### Opdracht
@@ -137,16 +152,61 @@ Doe dit één voor één en herstel het daarna.
 
 ---
 
+## Bonus A – Abonnementen als microservice
+
+*Optioneel. Werk op een aparte branch, bijvoorbeeld `bonus-microservice`, en merge die niet.* Het doel is voelen wat een procesgrens kost, niet je app echt opsplitsen.
+
+### Opdracht
+
+1. **Eerst in de monolith.** Geef films een port `PlanLookup`, met een adapter die `PlanService` aanroept. Maak een endpoint dat zegt of een 18+-film kijkbaar is met een bepaald abonnement (minstens 4 profielen). Sta in `ignore_imports` precies die ene import van de adapter toe, zoals HomeFlix dat doet.
+2. **Abonnementen als eigen proces.** Laat abonnementen draaien als een tweede FastAPI-app op poort 8001, met een eigen database (een SQLite-bestand) en een nieuw endpoint `POST /plans`. Vervang bij films de adapter door een HTTP-adapter. Dat is één nieuw bestand en één regel in `main.py`. De port blijft hetzelfde.
+3. **Proef 1.** Zet de service van abonnementen uit. Wat geeft het kijkbaar-endpoint dan terug? Zorg voor een timeout en een nette 503.
+4. **Proef 2.** Herhaal de transactieproef uit 4.4, maar nu over twee processen. Sla een film op via de API en een abonnement via de service van abonnementen, en gooi daarna een fout. Wat blijft er in de databases staan? Waarom is dat anders dan in 4.4?
+5. **Proef 3.** Start de frontend. Wat ziet een kijker als de service van abonnementen plat ligt?
+
+### Klaar als
+
+- [ ] Bij stap 1 zijn alle contracten groen, met één uitzondering in `ignore_imports`.
+- [ ] Bij stap 2 heb je voor de overstap naar HTTP alleen een adapter en `main.py` aangepast.
+- [ ] Je hebt een notitie van vijf regels: wat je moest bouwen, wat je kwijtraakte, en wanneer je dit wél zou doen.
+
+**Bronnen:** [microservices.io – Database per service](https://microservices.io/patterns/data/database-per-service.html) (5 min), [Requests – Timeouts](https://requests.readthedocs.io/en/latest/user/advanced/#timeouts).
+
+---
+
+## Bonus B – Serverless
+
+*Optioneel. Werk in netflix-ai, op een aparte branch.* Het doel is ervaren waar serverless goed in is: kort werk, betalen per aanroep. En waar het lastig is: cold starts, en geen verbinding die blijft openstaan.
+
+### Opdracht
+
+1. Installeer Azure Functions Core Tools en maak lokaal een Python-functie. Azure Functions ondersteunt Python 3.13.
+2. Zet `scripts/films_laden.py` uit netflix-ai om naar een functie met een HTTP-trigger. De functie laadt de films via je API.
+3. Start de functie met `func start`. Meet hoe lang de eerste aanroep duurt, en hoe lang de tweede. Wat is een cold start?
+4. Wil je de functie echt naar Azure zetten? Overleg dan eerst met je trainer, vanwege de kosten.
+
+### Klaar als
+
+- [ ] De functie laadt de films lokaal.
+- [ ] Je hebt een notitie van vijf regels. Daarin staat waarom je `GET /movies`, met je `UnitOfWork` en je databaseverbinding, níet serverless maakt. En voor welk ander werk uit je project serverless wél zou passen. Denk aan het bijwerken van embeddings.
+
+**Bronnen:** [Azure Functions – Je eerste Python-functie vanaf de command line](https://learn.microsoft.com/en-us/azure/azure-functions/create-first-function-cli-python), [Lokaal draaien met Core Tools](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local), [CodeOpinion – You DON'T Need Microservices for Serverless!](https://www.youtube.com/watch?v=tUjDXOWruQ4) (video, 10 min), [Mike Roberts – Serverless Architectures](https://martinfowler.com/articles/serverless.html) (lees de intro en "Drawbacks").
+
+---
+
 ## Oplevering laag 4
 
-- **Pull request** met de verhuizing van abonnementen, de contracten en de aangepaste README.
-- **Gesprek met je trainer.** Er is van buiten weer niets veranderd, dus je loopt samen door je code. Je kunt vragen verwachten zoals:
+- **Pull request** met de verhuizing van abonnementen, de contracten, de aangepaste README en je `CLAUDE.md`.
+- **Bonus**, als je die gedaan hebt: de branches `bonus-microservice` en/of `bonus-serverless` (niet mergen), met je notitie.
+- **Gesprek met je trainer.** Er is van buiten weer niets veranderd, dus je loopt samen door de code die Claude Code schreef. Elke regel kan aan bod komen. Je kunt vragen verwachten zoals:
   - "Is dit een monolith of zijn dit microservices? Hoe weet je dat?"
   - "Teken je app. Waar zit de grens die `lint-imports` bewaakt, en waar zou een procesgrens komen?"
   - "Welke fout vangt `lint-imports` niet? Denk aan de database die films en abonnementen delen."
   - "We willen abonnementen als aparte service. Wat moet je bouwen, en wat raak je kwijt?"
   - "Waarom staat `main.py` in geen enkel contract?"
   - "Wat is je antwoord op de denkvraag uit 4.4?"
+  - "Wijs de plek aan waar de transactie brak in bonus A."
+  - "Welk deel van je eigen Netflix zou je serverless maken, en welk deel nooit?"
 
 ---
 
