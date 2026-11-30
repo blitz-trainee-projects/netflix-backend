@@ -1,3 +1,6 @@
+[importlinter]
+root_package = app
+
 [importlinter:contract:my-forbidden-contract]
 name = My forbidden contract (internal packages only)
 type = forbidden

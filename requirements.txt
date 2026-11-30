@@ -1,4 +1,5 @@
 fastapi[standard]==0.162.0
+import-linter==2.17
 peewee==4.5.3
 psycopg2-binary==2.9.13
 pydantic-settings==2.16.2
