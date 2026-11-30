@@ -1,0 +1,14 @@
+[importlinter:contract:my-forbidden-contract]
+name = My forbidden contract (internal packages only)
+type = forbidden
+
+source_modules =
+    app.movies
+
+forbidden_modules =
+    app.controllers
+    app.services
+    app.repositories
+    app.models
+    app.schemas
+
