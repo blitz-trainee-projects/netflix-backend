@@ -230,4 +230,4 @@ Op weg naar system design 2 (events en queues): [Kate Steele – Modular Monolit
 
 ---
 
-[← Laag 3 – Hexagonal architecture](laag-3-hexagonal.md) · [Terug naar de introductie](00-introductie.md)
+[← Laag 3 – Hexagonal architecture](laag-3-hexagonal.md) · [Terug naar de introductie](00-introductie.md) · [Laag 5 – Data en events →](laag-5-data-en-events.md)
