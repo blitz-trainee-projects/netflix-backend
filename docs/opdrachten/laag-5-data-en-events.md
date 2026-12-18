@@ -290,4 +290,4 @@ Op weg naar system design 3 (caching, observability): een cache is nog een kopie
 
 ---
 
-[← Laag 4 – Modular monolith](laag-4-modular-monolith.md) · [Terug naar de introductie](00-introductie.md)
+[← Laag 4 – Modular monolith](laag-4-modular-monolith.md) · [Terug naar de introductie](00-introductie.md) · [Laag 6 – Schaal, security en deployment →](laag-6-schaal-security-deployment.md)
