@@ -47,7 +47,7 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 2. **Zet AI-codesuggesties uit** in je editor.
 3. **Commit niets wat je niet kunt uitleggen.** In de demo kan elke regel ter sprake komen.
 
-**Uitzondering: laag 4 en 5.** Daar werk je met Claude Code, en mag de agent de code schrijven. Regel 3 geldt dan nog steeds. Zie [laag 4](laag-4-modular-monolith.md#werken-met-claude-code).
+**Uitzondering: laag 4, 5 en 6.** Daar werk je met Claude Code, en mag de agent de code schrijven. Regel 3 geldt dan nog steeds. Zie [laag 4](laag-4-modular-monolith.md#werken-met-claude-code).
 
 ## Overzicht
 
@@ -59,6 +59,7 @@ Je **typt de code zelf**. AI gebruik je alleen als uitleg, net als een collega a
 | 3 | [Hexagonal architecture](laag-3-hexagonal.md) | Ports & adapters, dependency inversion, entities, DTO's, Unit of Work | Uitbreiding |
 | 4 | [Modular monolith](laag-4-modular-monolith.md) | Abonnementen als module, grenzen afdwingen met import-linter | Uitbreiding |
 | 5 | [Data en events](laag-5-data-en-events.md) | Indexen meten, een outbox en een worker: een nieuwe film komt vanzelf in je filmadviseur | Uitbreiding |
+| 6 | [Schaal, security en deployment](laag-6-schaal-security-deployment.md) | Een cache, een threat model, logs met een request-id, en deployen naar Azure met Terraform en GitHub Actions | Uitbreiding |
 
 ## Uitgangspunten
 

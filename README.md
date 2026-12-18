@@ -23,6 +23,7 @@ Elke laag levert een werkende applicatie op. Je werkt ze op volgorde af en stopt
 | 3 | [Hexagonal architecture](docs/opdrachten/laag-3-hexagonal.md) | Uitbreiding |
 | 4 | [Modular monolith](docs/opdrachten/laag-4-modular-monolith.md) | Uitbreiding |
 | 5 | [Data en events](docs/opdrachten/laag-5-data-en-events.md) | Uitbreiding |
+| 6 | [Schaal, security en deployment](docs/opdrachten/laag-6-schaal-security-deployment.md) | Uitbreiding |
 
 ## Handleidingen
 
