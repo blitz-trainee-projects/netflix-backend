@@ -18,6 +18,7 @@ from app.movies.application.movie_service import MovieService
 from app.movies.adapters.inbound.movie_controller import MovieController
 
 from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
+from app.movies.adapters.outbound.cached_movie_repository import CachedMovieRepository
 from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
@@ -32,7 +33,10 @@ plan_controller = PlanController(plan_service)
 peewee_movie_repository = PeeweeMovieRepository()
 peewee_unit_of_work = PeeWeeUnitOfWork()
 
-movie_service = MovieService(peewee_movie_repository, peewee_unit_of_work) #geeft adapters mee
+#cache rond de repository: de service ziet alleen de port MovieRepository
+movie_repository = CachedMovieRepository(peewee_movie_repository, ttl_seconds=30)
+
+movie_service = MovieService(movie_repository, peewee_unit_of_work) #geeft adapters mee
 movie_controller = MovieController(movie_service)
 
 
