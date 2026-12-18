@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Richtlijnen voor Claude Code in deze repository. Lees dit bestand voordat je iets doet.
+Richtlijnen voor Claude Code in deze repository. 
 
 ## Doel van het project
 
 Dit is een leerproject (Blitz-traject): een backend voor een simpele videodienst zoals Netflix, in Python met FastAPI, Peewee en PostgreSQL in Azure. De gebruiker leert software development door stappen met oefeningen te doorlopen, laag voor laag (zie `docs/opdrachten/`).
 
-**Rolverdeling:** jij schrijft de code, de gebruiker controleert die en moet elke regel kunnen uitleggen. Schrijf dus kleine, overzichtelijke stappen, leg kort uit waarom je iets zo doet, en gebruik geen onnodige magie of abstracties die buiten de opdracht vallen. Volg bij een laag de opdracht en de "Klaar als"-lijst in het bijbehorende bestand.
+**Rolverdeling:** jij schrijft de code, de gebruiker controleert die en moet elke regel kunnen uitleggen. Schrijf dus kleine, overzichtelijke stappen, leg kort uit waarom je iets zo doet, en gebruik geen onnodige magie of abstracties die buiten de opdracht vallen. 
 
 ## Harde regels
 
