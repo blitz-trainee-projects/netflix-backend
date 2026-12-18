@@ -30,6 +30,7 @@ Je bouwt de applicatie **laag voor laag**. Elke laag levert een werkende applica
 
 - **Basis (laag 0 tot en met 2):** dit doet iedereen. Hierna heb je een complete CRUD-API op een clouddatabase.
 - **Uitbreiding (laag 3 en 4):** je bouwt je werkende app om naar hexagonal architecture, en daarna naar een modular monolith met bewaakte grenzen tussen modules. Van buiten verandert er niets, van binnen alles.
+- **Uitbreiding (laag 5 en 6):** je app krijgt gezelschap. Eerst geeft hij gebeurtenissen door aan je filmadviseur. Daarna maak je hem sneller, veiliger en zichtbaar, en zet je hem op Azure.
 
 **Per laag doe je dit:**
 
