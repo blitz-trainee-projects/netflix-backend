@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 from app.movies.adapters.inbound.movie_schemas import MovieResponse
 from app.movies.adapters.inbound.movie_schemas import MovieCreate
@@ -26,7 +26,9 @@ class MovieController:
         self.router.add_api_route("/{movie_id}", self.delete_movie, methods=["DELETE"], status_code=204)
 
     # Gebruik `def` en geen `async def`. Zie docs/csr-en-oop.md.
-    def list_movies(self) -> list[MovieResponse]:
+    def list_movies(self, response: Response) -> list[MovieResponse]:
+        # Stuur de header mee: de browser bewaart deze lijst 30 seconden zelf (HTTP-cache, een tweede cache naast die in de backend).
+        response.headers["Cache-Control"] = "max-age=30"
         return [MovieSchemaMapper.to_response(movie) for movie in self._service.list_movies()]
 
     def get_movie(self, movie_id: int) -> MovieResponse:
