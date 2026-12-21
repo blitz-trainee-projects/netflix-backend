@@ -21,6 +21,8 @@ from app.movies.adapters.inbound.movie_controller import MovieController
 from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepository
 from app.movies.adapters.outbound.cached_movie_repository import CachedMovieRepository
 from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
+from app.shared.adapters.inbound.api_key_guard import ApiKeyGuard
+from app.config import settings
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
 TABLES = [SubscriptionPlan,MovieModel]
@@ -38,7 +40,7 @@ peewee_unit_of_work = PeeWeeUnitOfWork()
 movie_repository = CachedMovieRepository(peewee_movie_repository, ttl_seconds=30)
 
 movie_service = MovieService(movie_repository, peewee_unit_of_work) #geeft adapters mee
-movie_controller = MovieController(movie_service)
+movie_controller = MovieController(movie_service, ApiKeyGuard(settings.api_key))
 
 
 @asynccontextmanager

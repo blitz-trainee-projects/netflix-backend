@@ -17,4 +17,7 @@ class Settings(BaseSettings):
     fe_host: str
     fe_port: int
 
+    # Sleutel die PUT en DELETE op films vraagt (header X-API-Key). Nooit in code zetten.
+    api_key: str
+
 settings = Settings()
