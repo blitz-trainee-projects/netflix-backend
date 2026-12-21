@@ -13,5 +13,8 @@ class Settings(BaseSettings):
     db_user: str
     db_password: str
 
+    fe_protocol: str
+    fe_host: str
+    fe_port: int
 
 settings = Settings()
