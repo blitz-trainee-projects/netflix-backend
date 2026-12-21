@@ -3,6 +3,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 from app.controllers.plan_controller import PlanController
 from app.database import db
@@ -40,7 +43,10 @@ peewee_unit_of_work = PeeWeeUnitOfWork()
 movie_repository = CachedMovieRepository(peewee_movie_repository, ttl_seconds=30)
 
 movie_service = MovieService(movie_repository, peewee_unit_of_work) #geeft adapters mee
-movie_controller = MovieController(movie_service, ApiKeyGuard(settings.api_key))
+# Rate limit: telt per IP-adres, in het geheugen van deze ene app (zie opdracht 6.7).
+limiter = Limiter(key_func=get_remote_address)
+
+movie_controller = MovieController(movie_service, ApiKeyGuard(settings.api_key), limiter)
 
 
 @asynccontextmanager
@@ -52,6 +58,10 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="Netflix API", lifespan=lifespan)
+
+# SlowAPI heeft de limiter nodig op de app, en een handler die de fout 429 teruggeeft.
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Alleen de frontend (uit .env) mag de API aanroepen. Browsers blokkeren anders verzoeken van een andere origin.
 app.add_middleware(
