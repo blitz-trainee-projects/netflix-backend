@@ -53,13 +53,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Netflix API", lifespan=lifespan)
 
-# Adressen van de frontend die de API mag aanroepen (CORS). Browsers blokkeren anders verzoeken van een andere poort.
+# Alleen de frontend (uit .env) mag de API aanroepen. Browsers blokkeren anders verzoeken van een andere origin.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[settings.frontend_origin],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "X-API-Key"],
 )
 app.include_router(plan_controller.router)
 app.include_router(movie_controller.router)

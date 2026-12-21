@@ -14,10 +14,15 @@ class Settings(BaseSettings):
     db_password: str
 
     fe_protocol: str
-    fe_host: str
+    fe_domain: str
     fe_port: int
 
     # Sleutel die PUT en DELETE op films vraagt (header X-API-Key). Nooit in code zetten.
     api_key: str
+
+    @property
+    def frontend_origin(self) -> str:
+        """Het adres van de frontend, bijvoorbeeld http://localhost:1234. Dit is de enige origin die CORS toelaat."""
+        return f"{self.fe_protocol}://{self.fe_domain}:{self.fe_port}"
 
 settings = Settings()
