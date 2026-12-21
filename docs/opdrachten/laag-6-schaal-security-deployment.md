@@ -106,12 +106,12 @@ Deze stap begin je **zelf**, op papier, zonder agent.
 
    | Letter | Betekenis | Dreiging in mijn systeem | Maatregel |
    |---|---|---|---|
-   | S | Spoofing: je voordoen als een ander | | |
-   | T | Tampering: gegevens veranderen | | |
-   | R | Repudiation: ontkennen dat je iets deed | | |
-   | I | Information disclosure: gegevens lekken | | |
-   | D | Denial of service: de dienst platleggen | | |
-   | E | Elevation of privilege: meer rechten krijgen | | |
+   | S | Spoofing: je voordoen als een ander | Iedereen met mijn pc of github account heeft volledige toegang tot de applicatie en kan mij immiteren| Meer authenticatie toevoegen met code of 2fa|
+   | T | Tampering: gegevens veranderen | Data is niet geencrypt of beveiligd, dus makkelijk te onderscheppen| Encryptie of beveiliging op data zetten.|
+   | R | Repudiation: ontkennen dat je iets deed | Er is geen logging ingebouwd om dit bij te houden | Logging toevoegen |
+   | I | Information disclosure: gegevens lekken | Secrets uit .env kunnen lekken. Als je praat met Claude in adviseur kan gebruiker privegegevens opgeven | .env is al beveiliging, en zolang je waarschuwt dat gebruiker met Claude praat, kan je opgegeven persoonlijke gegevens niet voorkomen |
+   | D | Denial of service: de dienst platleggen | Applicatie kan niet heel veel aanroepen aan. Vooral Voyage is snel rate beperkt.| Zet grens op aantal aanroepen per minuut|
+   | E | Elevation of privilege: meer rechten krijgen | Er is geen systeem in de applicatie dat rechten bijhoudt, dus kan iemand makkelijk aanpassingen doen| Authorisatie toevoegen voor developer/admin|
 
 4. **Bouw nu drie maatregelen**, met de agent:
    - **Een API-key op schrijven.** `PUT` en `DELETE` op films werken alleen met de header `X-API-Key`. De key komt uit je instellingen (`app/config.py`), en nooit uit je code. Zonder key krijg je een `401`. Zie [FastAPI – Security Tools](https://fastapi.tiangolo.com/reference/security/) (`APIKeyHeader`). Vergelijk de key met `secrets.compare_digest`, en zoek op waarom.
