@@ -5,7 +5,9 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
-# Deze logger schrijft de ene regel per request. De request-id komt er automatisch bij (zie logging_config.py).
+from app.logging_config import client_ip_var
+
+# Deze logger schrijft de ene regel per request. Het request-id en het IP-adres komen er automatisch bij (zie logging_config.py).
 request_logger = logging.getLogger("app.request")
 
 
@@ -16,23 +18,28 @@ class RequestLogMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next) -> Response:
         start = time.perf_counter()
+        # Zet het IP-adres voor dit request, zodat elke logregel dat meekrijgt. Na afloop maken we het weer leeg.
+        token = client_ip_var.set(request.client.host if request.client else None)
         try:
-            response = await call_next(request)
-        except Exception:
-            # Een onverwachte fout: log die met traceback, en geef de fout daarna door aan FastAPI.
-            duration_ms = (time.perf_counter() - start) * 1000
-            request_logger.exception(
-                "Request mislukt",
-                extra={"method": request.method, "path": request.url.path,
-                       "status_code": 500, "duration_ms": round(duration_ms, 2)},
-            )
-            raise
+            try:
+                response = await call_next(request)
+            except Exception:
+                # Een onverwachte fout: log die met traceback, en geef de fout daarna door aan FastAPI.
+                duration_ms = (time.perf_counter() - start) * 1000
+                request_logger.exception(
+                    "Request mislukt",
+                    extra={"method": request.method, "path": request.url.path,
+                           "status_code": 500, "duration_ms": round(duration_ms, 2)},
+                )
+                raise
 
-        duration_ms = (time.perf_counter() - start) * 1000
-        # Alleen methode en pad. Geen query string, headers of body, want die kunnen gevoelige gegevens bevatten.
-        request_logger.info(
-            "Request afgehandeld",
-            extra={"method": request.method, "path": request.url.path,
-                   "status_code": response.status_code, "duration_ms": round(duration_ms, 2)},
-        )
-        return response
+            duration_ms = (time.perf_counter() - start) * 1000
+            # Alleen methode en pad. Geen query string, headers of body, want die kunnen gevoelige gegevens bevatten.
+            request_logger.info(
+                "Request afgehandeld",
+                extra={"method": request.method, "path": request.url.path,
+                       "status_code": response.status_code, "duration_ms": round(duration_ms, 2)},
+            )
+            return response
+        finally:
+            client_ip_var.reset(token)

@@ -1,12 +1,24 @@
 import json
 import logging
 import sys
+from contextvars import ContextVar
 from datetime import datetime, timezone
 
 from asgi_correlation_id import CorrelationIdFilter
 
 # Velden die de request-logger meegeeft via extra=..., en die we ook in de JSON zetten.
 EXTRA_FIELDS = ("method", "path", "status_code", "duration_ms")
+
+# Het IP-adres van het huidige request. De RequestLogMiddleware zet het, en ClientIpFilter zet het op elke logregel.
+client_ip_var: ContextVar[str | None] = ContextVar("client_ip", default=None)
+
+
+class ClientIpFilter(logging.Filter):
+    """Zet het IP-adres van het huidige request op elke logregel. Buiten een request is het None."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.client_ip = client_ip_var.get()
+        return True
 
 
 class JsonFormatter(logging.Formatter):
@@ -20,6 +32,7 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             # De CorrelationIdFilter zet het id op het record. Buiten een request is het None.
             "request_id": getattr(record, "correlation_id", None),
+            "client_ip": getattr(record, "client_ip", None),
         }
         for field in EXTRA_FIELDS:
             if hasattr(record, field):
@@ -36,6 +49,7 @@ def setup_logging() -> None:
     handler.setFormatter(JsonFormatter())
     # Het filter zet het request-id op elke regel, ook op regels van andere loggers.
     handler.addFilter(CorrelationIdFilter())
+    handler.addFilter(ClientIpFilter())
 
     root = logging.getLogger()
     root.handlers = [handler]
