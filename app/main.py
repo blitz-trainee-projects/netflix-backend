@@ -28,6 +28,8 @@ from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
 from app.shared.adapters.inbound.api_key_guard import ApiKeyGuard
 from app.shared.adapters.inbound.request_log_middleware import RequestLogMiddleware
 from app.logging_config import setup_logging
+from app.shared.adapters.inbound.health_controller import HealthController
+from app.shared.adapters.outbound.peewee_database_health import PeeweeDatabaseHealth
 from app.config import settings
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
@@ -50,6 +52,9 @@ movie_service = MovieService(movie_repository, peewee_unit_of_work) #geeft adapt
 limiter = Limiter(key_func=get_remote_address)
 
 movie_controller = MovieController(movie_service, ApiKeyGuard(settings.api_key), limiter)
+
+# Health-endpoints voor Azure: /health/live en /health/ready.
+health_controller = HealthController(PeeweeDatabaseHealth())
 
 
 @asynccontextmanager
@@ -87,6 +92,7 @@ app.add_middleware(
 )
 app.include_router(plan_controller.router)
 app.include_router(movie_controller.router)
+app.include_router(health_controller.router)
 
 # Hier worden eigen fouten vertaald naar HTTP, zodat de service daar niets van hoeft te weten.
 @app.exception_handler(NotFoundError)
