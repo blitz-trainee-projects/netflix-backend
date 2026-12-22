@@ -3,3 +3,4 @@ peewee==4.5.3
 psycopg2-binary==2.9.13
 pydantic-settings==2.16.2
 slowapi==0.1.10
+asgi-correlation-id==5.0.1
