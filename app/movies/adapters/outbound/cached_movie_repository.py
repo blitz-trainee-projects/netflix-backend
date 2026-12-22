@@ -1,8 +1,11 @@
+import logging
 import threading
 import time
 
 from app.movies.application.movie_repository import MovieRepository
 from app.movies.domain.domain_movie import DomainMovie
+
+logger = logging.getLogger(__name__)
 
 
 class CachedMovieRepository(MovieRepository):
@@ -26,10 +29,12 @@ class CachedMovieRepository(MovieRepository):
         with self._lock:
             if self._cached_movies is not None and self._is_fresh():
                 # Geef een kopie terug, zodat de aanroeper de cache niet per ongeluk verandert.
+                logger.info("Cache hit: films uit de cache gehaald")
                 return list(self._cached_movies)
 
             # Cache is leeg of verouderd: haal de films uit de database en bewaar ze.
             movies = self._repository.list_all()
+            logger.info("Cache miss: films uit de database gehaald (%s films)", len(movies))
             self._cached_movies = list(movies)
             # monotonic loopt nooit terug, ook niet als de systeemklok wordt aangepast.
             self._cached_at = time.monotonic()
