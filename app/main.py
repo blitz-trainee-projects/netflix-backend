@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from asgi_correlation_id import CorrelationIdMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -25,6 +26,8 @@ from app.movies.adapters.outbound.peewee_movie_repository import PeeweeMovieRepo
 from app.movies.adapters.outbound.cached_movie_repository import CachedMovieRepository
 from app.shared.adapters.peewee_unit_of_work import PeeWeeUnitOfWork
 from app.shared.adapters.inbound.api_key_guard import ApiKeyGuard
+from app.shared.adapters.inbound.request_log_middleware import RequestLogMiddleware
+from app.logging_config import setup_logging
 from app.config import settings
 
 # Alle tabellen die bij het starten worden aangemaakt. Nieuwe modellen zet je hierbij.
@@ -57,19 +60,30 @@ async def lifespan(app: FastAPI):
     plan_service.seed_default_plans()
     yield
 
+# Alle logregels worden JSON op stdout. Dit moet vóór de app-regels hieronder gebeuren.
+setup_logging()
+
 app = FastAPI(title="Netflix API", lifespan=lifespan)
 
 # SlowAPI heeft de limiter nodig op de app, en een handler die de fout 429 teruggeeft.
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+# Let op de volgorde: de middleware die je later toevoegt, zit het dichtst bij de request.
+# RequestLogMiddleware staat binnenin, zodat het request-id al klaarstaat als hij logt.
+app.add_middleware(RequestLogMiddleware)
+# Neemt X-Request-ID over uit de header, of maakt er een. Het id komt terug in de response.
+app.add_middleware(CorrelationIdMiddleware, header_name="X-Request-ID")
+
 # Alleen de frontend (uit .env) mag de API aanroepen. Browsers blokkeren anders verzoeken van een andere origin.
+# expose_headers zorgt dat de frontend de X-Request-ID uit de response kan lezen.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_origin],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "X-API-Key"],
+    expose_headers=["X-Request-ID"],
 )
 app.include_router(plan_controller.router)
 app.include_router(movie_controller.router)
