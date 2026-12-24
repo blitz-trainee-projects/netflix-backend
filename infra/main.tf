@@ -88,6 +88,19 @@ resource "azurerm_container_app" "backend" {
   # Hoort bij het workload-profiel van de omgeving. Zonder deze regel wil Terraform het verwijderen.
   workload_profile_name = "Consumption"
 
+  # Managed identity van de app: Azure beheert de login, er is geen wachtwoord.
+  # Met deze identity haalt de app de image uit de registry (zie de rolkoppeling hieronder).
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.backend.id]
+  }
+
+  # Haal images uit de registry met de managed identity, niet met een wachtwoord.
+  registry {
+    server   = azurerm_container_registry.registry.login_server
+    identity = azurerm_user_assigned_identity.backend.id
+  }
+
   # Geheimen van de app. De waarden komen uit de variabelen, en de env-blokken hieronder
   # verwijzen naar deze namen. Zo staat er nooit een wachtwoord in de container-definitie zelf.
   secret {
@@ -173,4 +186,22 @@ resource "azurerm_static_web_app" "frontend" {
   location = "eastus2"
   sku_tier = "Free"
   sku_size = "Free"
+}
+
+# De identity van de backend. Een eigen resource, zodat zijn principal_id bekend is
+# bij het plannen. Zo kan de rolkoppeling in één apply worden gemaakt.
+resource "azurerm_user_assigned_identity" "backend" {
+  name                = "id-netflix-backend"
+  resource_group_name = azurerm_resource_group.app.name
+  # Bewust in northeurope: westeurope accepteert op dit moment geen nieuwe resources.
+  location = "northeurope"
+}
+
+# De container app mag images ophalen uit de registry, met de rol AcrPull op de registry.
+# Die rol geeft alleen pull-rechten, geen push.
+resource "azurerm_role_assignment" "backend_acr_pull" {
+  scope                = azurerm_container_registry.registry.id
+  role_definition_name = "AcrPull"
+  principal_id         = azurerm_user_assigned_identity.backend.principal_id
+  principal_type       = "ServicePrincipal"
 }
