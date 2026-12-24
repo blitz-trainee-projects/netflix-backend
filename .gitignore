@@ -12,3 +12,6 @@ __pycache__/
 
 # Lokale Claude Code-instellingen
 .claude/
+
+# Terraform
+terraform-provider-azurerm_v3.0.2_x5
