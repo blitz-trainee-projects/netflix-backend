@@ -61,3 +61,40 @@ resource "azurerm_container_registry" "registry" {
   # Het admin-account uit: pulls gaan later met een managed identity, niet met een wachtwoord.
   admin_enabled = false
 }
+
+# De omgeving waarin container apps draaien. Die stuurt zijn logs naar de workspace hierboven.
+resource "azurerm_container_app_environment" "env" {
+  name                       = "cae-netflix-app"
+  resource_group_name        = azurerm_resource_group.app.name
+  location                   = "northeurope"
+  logs_destination           = "log-analytics"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.logs.id
+}
+
+# De backend. Met ingress aan is hij bereikbaar van buiten, op poort 8000.
+resource "azurerm_container_app" "backend" {
+  name                         = "ca-netflix-backend"
+  resource_group_name          = azurerm_resource_group.app.name
+  container_app_environment_id = azurerm_container_app_environment.env.id
+  revision_mode                = "Single"
+
+  ingress {
+    external_enabled = true
+    # TIJDELIJK: het voorbeeld-image luistert op poort 80. Zet dit terug naar 8000
+    # zodra je eigen backend-image erin staat, want die luistert op 8000.
+    target_port = 80
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
+    }
+  }
+
+  template {
+    container {
+      name   = "backend"
+      image  = var.backend_image
+      cpu    = 0.25
+      memory = "0.5Gi"
+    }
+  }
+}
