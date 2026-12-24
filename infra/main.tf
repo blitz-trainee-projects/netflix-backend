@@ -88,6 +88,18 @@ resource "azurerm_container_app" "backend" {
   # Hoort bij het workload-profiel van de omgeving. Zonder deze regel wil Terraform het verwijderen.
   workload_profile_name = "Consumption"
 
+  # Geheimen van de app. De waarden komen uit de variabelen, en de env-blokken hieronder
+  # verwijzen naar deze namen. Zo staat er nooit een wachtwoord in de container-definitie zelf.
+  secret {
+    name  = "db-password"
+    value = var.db_password
+  }
+
+  secret {
+    name  = "api-key"
+    value = var.api_key
+  }
+
   ingress {
     external_enabled = true
     # TIJDELIJK: het voorbeeld-image luistert op poort 80. Zet dit terug naar 8000
@@ -105,6 +117,50 @@ resource "azurerm_container_app" "backend" {
       image  = var.backend_image
       cpu    = 0.25
       memory = "0.5Gi"
+
+      # Instellingen die de app uit de omgeving leest (zie app/config.py).
+      # Geheimen verwijzen naar een secret, de rest krijgt een waarde.
+      env {
+        name        = "DB_PASSWORD"
+        secret_name = "db-password"
+      }
+
+      env {
+        name        = "API_KEY"
+        secret_name = "api-key"
+      }
+
+      env {
+        name  = "DB_HOST"
+        value = var.db_host
+      }
+
+      env {
+        name  = "DB_NAME"
+        value = var.db_name
+      }
+
+      env {
+        name  = "DB_USER"
+        value = var.db_user
+      }
+
+      # De frontend-origin voor CORS. Het adres komt uit de static web app, en de poort is 443.
+      # app/config.py laat de poort weg bij https/443, zodat de origin klopt.
+      env {
+        name  = "FE_PROTOCOL"
+        value = "https"
+      }
+
+      env {
+        name  = "FE_DOMAIN"
+        value = azurerm_static_web_app.frontend.default_host_name
+      }
+
+      env {
+        name  = "FE_PORT"
+        value = "443"
+      }
     }
   }
 }
