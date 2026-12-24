@@ -50,3 +50,14 @@ resource "azurerm_log_analytics_workspace" "logs" {
   retention_in_days            = 30
   local_authentication_enabled = false
 }
+
+# Hier staat de image van de backend. De naam moet wereldwijd uniek zijn en mag alleen kleine letters en cijfers bevatten.
+resource "azurerm_container_registry" "registry" {
+  name                = "acrnetflixapp"
+  resource_group_name = azurerm_resource_group.app.name
+  # Bewust in northeurope, omdat westeurope vol zit.
+  location = "northeurope"
+  sku      = "Basic"
+  # Het admin-account uit: pulls gaan later met een managed identity, niet met een wachtwoord.
+  admin_enabled = false
+}
