@@ -69,6 +69,14 @@ resource "azurerm_container_app_environment" "env" {
   location                   = "northeurope"
   logs_destination           = "log-analytics"
   log_analytics_workspace_id = azurerm_log_analytics_workspace.logs.id
+
+  # Dit blok is nodig omdat de configs in stappen zijn gemaakt: de omgeving bestond al
+  # voordat deze code er was, en Azure heeft daar het profiel Consumption bij gezet.
+  # Zonder dit blok wil Terraform dat profiel weghalen. Laat het staan.
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 # De backend. Met ingress aan is hij bereikbaar van buiten, op poort 8000.
@@ -77,6 +85,8 @@ resource "azurerm_container_app" "backend" {
   resource_group_name          = azurerm_resource_group.app.name
   container_app_environment_id = azurerm_container_app_environment.env.id
   revision_mode                = "Single"
+  # Hoort bij het workload-profiel van de omgeving. Zonder deze regel wil Terraform het verwijderen.
+  workload_profile_name = "Consumption"
 
   ingress {
     external_enabled = true
@@ -97,4 +107,14 @@ resource "azurerm_container_app" "backend" {
       memory = "0.5Gi"
     }
   }
+}
+
+# De frontend. Het gratis plan kost niets, en hier komt later je frontend in.
+resource "azurerm_static_web_app" "frontend" {
+  name                = "stapp-netflix-frontend"
+  resource_group_name = azurerm_resource_group.app.name
+  # Bewust in eastus2: static web apps kan niet in northeurope, en westeurope zit vol.
+  location = "eastus2"
+  sku_tier = "Free"
+  sku_size = "Free"
 }
