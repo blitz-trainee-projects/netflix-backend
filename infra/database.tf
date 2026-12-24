@@ -33,3 +33,13 @@ resource "azurerm_postgresql_flexible_server" "db" {
     ignore_changes = [administrator_password]
   }
 }
+
+# 0.0.0.0 t/m 0.0.0.0 is de afspraak van Azure voor "alle diensten binnen Azure",
+# dus niet "het hele internet". Ook diensten van andere Azure-klanten vallen hieronder:
+# wachtwoord en TLS beschermen de database dan nog.
+resource "azurerm_postgresql_flexible_server_firewall_rule" "azure_services" {
+  name             = "allow-azure-services"
+  server_id        = azurerm_postgresql_flexible_server.db.id
+  start_ip_address = "0.0.0.0"
+  end_ip_address   = "0.0.0.0"
+}
