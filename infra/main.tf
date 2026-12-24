@@ -23,3 +23,30 @@ terraform {
     use_azuread_auth = true
   }
 }
+
+# Het subscription-ID van de login, zodat we het niet in de code hoeven te zetten.
+data "azurerm_subscription" "current" {}
+
+# rg-netflix-app bestond al, handmatig gemaakt. Dit blok laat Terraform hem overnemen
+# in plaats van hem opnieuw aan te maken.
+import {
+  to = azurerm_resource_group.app
+  id = "${data.azurerm_subscription.current.id}/resourceGroups/rg-netflix-app"
+}
+
+# De resource group van deze laag: alles van de app staat hierin.
+resource "azurerm_resource_group" "app" {
+  name     = "rg-netflix-app"
+  location = "westeurope"
+}
+
+# Hier komen de logs van de app terecht.
+resource "azurerm_log_analytics_workspace" "logs" {
+  name = "log-netflix-app"
+  # Bewust in northeurope, niet in de regio van de resource group.
+  location                     = "northeurope"
+  resource_group_name          = azurerm_resource_group.app.name
+  sku                          = "PerGB2018"
+  retention_in_days            = 30
+  local_authentication_enabled = false
+}

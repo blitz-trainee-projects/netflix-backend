@@ -15,3 +15,5 @@ __pycache__/
 
 # Terraform
 .terraform/
+.tfstate
+.tfvars
