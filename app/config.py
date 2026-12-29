@@ -31,3 +31,4 @@ class Settings(BaseSettings):
         return f"{self.fe_protocol}://{self.fe_domain}:{self.fe_port}"
 
 settings = Settings()
+
