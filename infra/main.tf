@@ -115,9 +115,8 @@ resource "azurerm_container_app" "backend" {
 
   ingress {
     external_enabled = true
-    # TIJDELIJK: het voorbeeld-image luistert op poort 80. Zet dit terug naar 8000
-    # zodra je eigen backend-image erin staat, want die luistert op 8000.
-    target_port = 80
+    # De backend luistert op poort 8000 (zie Dockerfile).
+    target_port = 8000
     traffic_weight {
       latest_revision = true
       percentage      = 100
