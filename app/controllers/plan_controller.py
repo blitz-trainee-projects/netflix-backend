@@ -23,3 +23,5 @@ class PlanController:
 
     def get_cheapest_plan(self) -> PlanResponse:
         return self._service.get_cheapest_plan()
+
+

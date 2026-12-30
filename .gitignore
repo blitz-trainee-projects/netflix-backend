@@ -12,3 +12,13 @@ __pycache__/
 
 # Lokale Claude Code-instellingen
 .claude/
+
+# Terraform
+.terraform/
+.tfstate
+.tfvars
+
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan

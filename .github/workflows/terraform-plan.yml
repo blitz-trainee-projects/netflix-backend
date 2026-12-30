@@ -1,0 +1,62 @@
+# Workflow 1: laat bij een pull request zien wat Terraform in Azure zou veranderen.
+name: Terraform plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-plan.yml"
+
+permissions:
+  id-token: write # nodig om een OIDC-token van GitHub te krijgen
+  contents: read # nodig om de code uit te checken
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: infra
+
+    env:
+      # Terraform logt in met OIDC, voor de provider en voor de state.
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+
+      - name: Inloggen bij Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Terraform installeren
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3" # zelfde versie als lokaal
+
+      - name: Opmaak controleren
+        run: terraform fmt -check
+
+      - name: Init
+        run: terraform init -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -input=false
+        env:
+          TF_VAR_backend_image: acrnetflixapp.azurecr.io/netflix-backend:${{ github.event.pull_request.base.sha }}
+          TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+          TF_VAR_api_key: ${{ secrets.API_KEY }}
+          TF_VAR_db_host: ${{ vars.DB_HOST }}
+          TF_VAR_db_user: ${{ vars.DB_USER }}

@@ -1,0 +1,72 @@
+# Workflow 2: bouwt het image en zet de nieuwe versie live bij een push naar main.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write # nodig om een OIDC-token van GitHub te krijgen
+  contents: read # nodig om de code uit te checken
+
+# Nooit twee deploys tegelijk: een lopende apply wordt niet afgebroken.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_WF2 }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      IMAGE: acrnetflixapp.azurecr.io/netflix-backend:${{ github.sha }}
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+
+      - name: Inloggen bij Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_WF2 }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Inloggen bij de registry
+        run: az acr login --name acrnetflixapp
+
+      - name: Image bouwen
+        run: docker build -t "$IMAGE" .
+
+      - name: Image pushen
+        run: docker push "$IMAGE"
+
+      - name: Terraform installeren
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false # anders komt er extra tekst in `terraform output`
+
+      - name: Init
+        working-directory: infra
+        run: terraform init -input=false
+
+      - name: Apply
+        working-directory: infra
+        run: terraform apply -input=false -auto-approve
+        env:
+          TF_VAR_backend_image: ${{ env.IMAGE }}
+          TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+          TF_VAR_api_key: ${{ secrets.API_KEY }}
+          TF_VAR_db_host: ${{ vars.DB_HOST }}
+          TF_VAR_db_user: ${{ vars.DB_USER }}
+
+      - name: Controleren of de backend werkt
+        working-directory: infra
+        run: |
+          URL=$(terraform output -raw backend_url)
+          curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "$URL/health/ready"
